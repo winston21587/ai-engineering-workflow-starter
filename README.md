@@ -24,15 +24,24 @@ Run **one** command in your terminal:
   ```
 *(Optional flags: `--dry-run` to preview, `--no-github` to skip `.github/`, `--force` to overwrite.)*
 
-### Step 2: Open in Antigravity & Check `AGENTS.md` Section 1 (Model: Fast / Flash — Low–Medium)
-1. Open the project folder in **Google Antigravity**. It auto-discovers `AGENTS.md`, `GEMINI.md`, `.agents/rules/`, and `.agent/skills/` automatically—no manual install needed.
-2. Check **Section 1** of `AGENTS.md`:
-   * If you used `--target .` on an existing project, your stack & commands are already filled in.
-   * If it's a brand-new project with `<placeholders>`, tell Antigravity:
-     ```text
-     Run .agent/skills/stack-selector/SKILL.md for my project: [1-sentence description].
-     Update Section 1 of AGENTS.md once we confirm.
-     ```
+### Step 2: Open in Antigravity & Share Your Project Idea (Model: Fast / Flash — Low–Medium)
+Open the project folder in **Google Antigravity**. It auto-discovers `AGENTS.md`, `GEMINI.md`, `.agents/rules/`, and `.agent/skills/` automatically—you never have to edit `AGENTS.md` by hand.
+
+Pick whichever way is easiest to feed in your project info:
+
+* **Option A — Direct Chat Prompt (Brand-New Idea):**
+  ```text
+  I want to build [describe your app or idea in 1–3 sentences].
+  Run .agent/skills/stack-selector/SKILL.md to recommend the stack and fill in Section 1 of AGENTS.md once I confirm.
+  ```
+* **Option B — From a Project Doc or PDF (PRD, Client Brief, Notes):**
+  Drag-and-drop your `.pdf` / `.md` / `.txt` file into the Antigravity chat (or `@`-mention its path in the repo) and paste:
+  ```text
+  Read this project document [attach PDF/doc or @path/to/brief.pdf].
+  Summarize the requirements, run .agent/skills/stack-selector/SKILL.md, and update Section 1 of AGENTS.md once I confirm.
+  ```
+* **Option C — Existing Repo (`--target .`):**
+  Your stack & commands in `AGENTS.md` Section 1 were already auto-detected in Step 1—just jump straight to Step 3 (or ask Antigravity to verify Section 1).
 
 ### Step 3: Pick Your Track (Small Bug Fix vs. New Feature)
 * **Small bug fix (`<= 2` `src/` files, zero contract changes) -> Fast-Track Mode (Model: Balanced — Medium):**
@@ -44,9 +53,9 @@ Run **one** command in your terminal:
 * **New feature, new app, or cross-module work -> Continue to Step 4.**
 
 ### Step 4: Discovery — Type `/grill-me` (Model: Reasoning / Pro — High)
-Switch to **High** thinking effort and type:
+Switch to **High** thinking effort and type (you can also attach a `.pdf`/doc here—`/grill-me` will only ask about gaps not already answered in your doc):
 ```text
-/grill-me I want to build: [describe your feature or app]. Save the final agreed spec to SPEC.md using docs/templates/SPEC.template.md.
+/grill-me I want to build: [describe your feature/app, or reference the attached PDF/doc]. Save the final agreed spec to SPEC.md using docs/templates/SPEC.template.md.
 ```
 * Answer Antigravity's questions **one at a time** (it gives `(Recommended)` defaults).
 * **Done when:** `SPEC.md` is created and you agree with it.
