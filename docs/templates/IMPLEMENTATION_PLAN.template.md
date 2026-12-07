@@ -20,4 +20,4 @@
 * [ ] All scoped & full unit/integration tests pass
 * [ ] Barrel import & pure domain rules verified
 * [ ] Security checklist verified (`vibesec` / `trail-of-bits-audit`)
-* [ ] UI Vibe Check screenshots verified (`browser-subagent`)
+* [ ] UI Vibe Check screenshots verified (built-in `browser` subagent)

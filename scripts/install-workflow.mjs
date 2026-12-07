@@ -27,7 +27,7 @@ Options:
   --target <dir>      Install workflow into an existing repository (default: current directory if neither --target nor --new is given)
   --new <dir>         Create a new project directory with full starter + src/ skeleton + .env
   --modules <a,b>     Scaffold src/modules/<a>, src/modules/<b> from src/modules/_template/
-  --no-github         Skip .github/ (copilot-instructions, PR template, workflow-integrity CI)
+  --no-github         Skip .github/ (PR template, workflow-integrity CI)
   --dry-run           Preview changes without writing files
   --force             Overwrite existing files
   -h, --help          Show this help`);
@@ -77,8 +77,6 @@ function parseArgs(argv) {
 const EXISTING_CORE_FILES = [
   "AGENTS.md",
   "GEMINI.md",
-  "CLAUDE.md",
-  ".cursorrules",
   "WORKFLOW.md",
   "workflow.manifest.json",
   "scripts/check-boundaries.mjs",
@@ -90,7 +88,6 @@ const NEW_EXTRA_FILES = [".gitignore", ".env.example", ".editorconfig", ".gitatt
 const NEW_EXTRA_DIRS = ["docs", "src"];
 
 const GITHUB_FILES = [
-  ".github/copilot-instructions.md",
   ".github/PULL_REQUEST_TEMPLATE.md",
   ".github/workflows/workflow-integrity.yml",
 ];

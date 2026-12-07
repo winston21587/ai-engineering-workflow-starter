@@ -4,12 +4,12 @@
 
 * **Feature / Build:** `feat/orders-refund`
 * **Linked Spec / Plan:** `docs/examples/orders-refund/SPEC.md` / `implementation_plan.md`
-* **Artifact Check:** `@verifier` `[PASS]` | `browser-subagent` `[CHANGES REQUESTED]`
+* **Artifact Check:** `@verifier` `[PASS]` | `browser` subagent `[CHANGES REQUESTED]`
 
 ---
 
 ## 1. UI & Visual Annotations (No Contract Change)
-*Route to: isolated `browser-subagent` + `.agent/skills/ui-polish/SKILL.md`*
+*Route to: built-in `browser` subagent (`/browser`) + `.agent/skills/ui-polish/SKILL.md`*
 
 | State / Viewport | Screenshot / Ref | Callout (Spacing, Alignment, Hierarchy, WCAG, Motion) | Status |
 | :--- | :--- | :--- | :--- |
@@ -38,6 +38,6 @@
 ---
 
 ## 5. Final Sign-Off
-- [x] All UI callouts re-verified via isolated `browser-subagent`
+- [x] All UI callouts re-verified via built-in `browser` subagent
 - [x] Targeted fixes pass scoped tests + isolated `@verifier` pass is green (`node scripts/check-boundaries.mjs` 0 violations)
 - [x] `/learn` invariant appended to `.agents/rules/learned-invariants.md`

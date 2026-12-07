@@ -16,7 +16,7 @@ description: Use ONLY for greenfield UI builds, landing pages, portfolios, new s
    * **Spatial Rhythm & Narrative Pacing** (asymmetric section flow, purposeful whitespace, container widths, breakpoint grid)
    * **Signature Craft Detail** (one memorable visual anchor for the brand)
 2. **Mockup-Before-Code Loop (Scoped MCP Usage):**
-   * When image generation (Nano Banana) or **Google Stitch via MCP** is available, generate and confirm a visual mockup before writing component code.
+   * When Antigravity's built-in `image-generator` subagent (or **Google Stitch via MCP**) is available, generate and confirm a visual mockup before writing component code.
    * **MCP Scoping Rule:** Enable and call Stitch MCP tools **only while this skill is active** so design-tool schemas do not bloat non-UI orchestration turns.
 3. **WCAG 2.1 AA Accessibility & UX Ergonomics (Mandatory):**
    * Enforce **4.5:1** minimum contrast for normal text and **3:1** for large text and UI controls; never convey state by color alone.
@@ -25,4 +25,4 @@ description: Use ONLY for greenfield UI builds, landing pages, portfolios, new s
 4. **Tokenized Implementation & Complete States:**
    * Define semantic CSS variables / Tailwind tokens first so parallel `/swarm` workers stay visually consistent.
    * Implement all five UI states per view: **Default, Loading (skeleton), Empty, Error, and Success**, and optimize assets/fonts for sub-second load (prefer Astro/SSG for static landing pages per `docs/TECH_STACK_MATRIX.md`).
-5. **Hand Off to Isolated Visual Verification:** Delegate `.agents/agents/browser-subagent.md` as an isolated subagent (paired with `.agent/skills/ui-polish/SKILL.md` for post-build refinement).
+5. **Hand Off to Built-In Browser Verification:** Delegate Antigravity's built-in `browser` subagent (`/browser`, paired with `.agent/skills/ui-polish/SKILL.md` for post-build refinement).

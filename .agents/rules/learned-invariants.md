@@ -5,7 +5,7 @@ description: Project-specific learned invariants and regression rules distilled 
 
 # Rule: Learned Invariants (Project Compounding Memory)
 
-Append concise, battle-tested invariants here via `.agent/skills/learn-and-compound/SKILL.md` (`/learn`) instead of bloating `AGENTS.md` or scattering one-off rule files.
+Append concise, battle-tested invariants here via native `/learn` instead of bloating `AGENTS.md` or scattering one-off rule files.
 
 ## Entry Format
 * **`[YYYY-MM-DD] <area/module>` — <Invariant in 1 sentence>**

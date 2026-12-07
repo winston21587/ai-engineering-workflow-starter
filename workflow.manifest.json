@@ -1,57 +1,43 @@
 {
   "name": "ai-engineering-workflow-starter",
-  "version": "2.1.0",
-  "description": "Modular AI software engineering workflow repository for Gemini 4 Neon Orchestrator, /swarm, Antigravity, and repo-aware coding agents.",
+  "version": "3.0.0",
+  "description": "Lean, zero-duplication Google Antigravity + Gemini modular AI software engineering workflow starter.",
   "entrypoint": "AGENTS.md",
   "secondary_entrypoints": [
     "GEMINI.md",
-    "WORKFLOW.md",
-    "CLAUDE.md",
-    ".cursorrules",
-    ".github/copilot-instructions.md"
+    "WORKFLOW.md"
   ],
   "boot_protocol": [
     "Read AGENTS.md first as the single source of truth for workspace invariants and security.",
-    "Read WORKFLOW.md to identify the active engineering phase.",
-    "Load only matching agent personas, scoped rules, and skills on demand via YAML frontmatter and this manifest.",
-    "Never write production code before SPEC.md or implementation_plan.md is approved.",
-    "Always delegate verifier, browser-subagent, and security-auditor as isolated subagents."
+    "Read WORKFLOW.md to pick Fast-Track Mode or the Full 6-Phase Loop using native Antigravity commands.",
+    "Load only custom rules, skills, and specialist personas on demand via YAML frontmatter and this manifest.",
+    "Delegate verifier.md, security-auditor.md (via isolated self subagents), and built-in browser subagent -- never inline."
   ],
+  "native_antigravity_features": {
+    "slash_commands": [
+      "/grill-me",
+      "/plan",
+      "/goal",
+      "/swarm",
+      "/browser",
+      "/learn",
+      "/compact"
+    ],
+    "subagents": [
+      "self",
+      "research",
+      "browser",
+      "image-generator"
+    ]
+  },
   "agents": [
-    {
-      "id": "orchestrator-neon",
-      "path": ".agents/agents/orchestrator-neon.md",
-      "phases": [
-        "discovery",
-        "planning",
-        "escalation"
-      ],
-      "trigger": "Starting discovery (/grill-me), planning (/plan), contract locking, or handling Two-Strike escalations."
-    },
-    {
-      "id": "swarm-worker",
-      "path": ".agents/agents/swarm-worker.md",
-      "phases": [
-        "execution"
-      ],
-      "trigger": "Executing a scoped task under /goal or /swarm with a locked 5-line worker brief and zero write overlap."
-    },
     {
       "id": "verifier",
       "path": ".agents/agents/verifier.md",
       "phases": [
         "verification"
       ],
-      "trigger": "Delegate as an isolated subagent for mandatory zero-trust QA after code implementation."
-    },
-    {
-      "id": "browser-subagent",
-      "path": ".agents/agents/browser-subagent.md",
-      "phases": [
-        "verification",
-        "ui-qa"
-      ],
-      "trigger": "Delegate as an isolated subagent whenever frontend UI, layouts, or interactive flows change."
+      "trigger": "Delegate via isolated `self` subagent for mandatory adversarial QA with command receipts."
     },
     {
       "id": "security-auditor",
@@ -60,15 +46,7 @@
         "verification",
         "security"
       ],
-      "trigger": "Delegate as an isolated subagent for auth, RBAC, billing, webhooks, or third-party skill/MCP audits."
-    },
-    {
-      "id": "remote-agent",
-      "path": ".agents/agents/remote-agent.md",
-      "phases": [
-        "async-execution"
-      ],
-      "trigger": "Offloading long-running refactors, migrations, or full feature PRs to an isolated cloud VM."
+      "trigger": "Delegate via isolated `self` subagent for auth, RBAC, billing, webhooks, or third-party skill/MCP audits."
     }
   ],
   "rules": [
@@ -107,30 +85,6 @@
   ],
   "skills": [
     {
-      "id": "grill-me",
-      "category": "workflow",
-      "path": ".agent/skills/grill-me/SKILL.md",
-      "trigger": "User invokes /grill-me or requests a new project or ambiguous feature without SPEC.md."
-    },
-    {
-      "id": "plan-and-contract",
-      "category": "workflow",
-      "path": ".agent/skills/plan-and-contract/SKILL.md",
-      "trigger": "User invokes /plan or approves SPEC.md; locks contracts and writes implementation_plan.md."
-    },
-    {
-      "id": "swarm-orchestration",
-      "category": "workflow",
-      "path": ".agent/skills/swarm-orchestration/SKILL.md",
-      "trigger": "User invokes /swarm on an approved implementation_plan.md with independent parallel tasks."
-    },
-    {
-      "id": "learn-and-compound",
-      "category": "workflow",
-      "path": ".agent/skills/learn-and-compound/SKILL.md",
-      "trigger": "User invokes /learn or resolves a tricky bug, architectural edge case, or recurring review note."
-    },
-    {
       "id": "stack-selector",
       "category": "architecture",
       "path": ".agent/skills/stack-selector/SKILL.md",
@@ -140,7 +94,7 @@
       "id": "frontend-design",
       "category": "ui",
       "path": ".agent/skills/frontend-design/SKILL.md",
-      "trigger": "Greenfield UI builds, landing pages, portfolios, or design systems before writing frontend code (scope Stitch MCP here only)."
+      "trigger": "Greenfield UI builds, landing pages, portfolios, or design systems before writing frontend code."
     },
     {
       "id": "ui-polish",
@@ -149,28 +103,22 @@
       "trigger": "Auditing, refining, or animating an existing UI (spacing, alignment, states, springs, transitions, screenshot annotations)."
     },
     {
-      "id": "trail-of-bits-audit",
-      "category": "security",
-      "path": ".agent/skills/trail-of-bits-audit/SKILL.md",
-      "trigger": "Deep pre-release threat modeling, IDOR/business-logic audits, and static analysis runs via security-auditor."
-    },
-    {
       "id": "vibesec",
       "category": "security",
       "path": ".agent/skills/vibesec/SKILL.md",
       "trigger": "Fast inline execution-time security guardrails while actively writing routes, queries, or handlers."
     },
     {
+      "id": "trail-of-bits-audit",
+      "category": "security",
+      "path": ".agent/skills/trail-of-bits-audit/SKILL.md",
+      "trigger": "Deep pre-release threat modeling, IDOR/business-logic audits, and static analysis runs via security-auditor."
+    },
+    {
       "id": "skill-vault-vetting",
       "category": "security",
       "path": ".agent/skills/skill-vault-vetting/SKILL.md",
       "trigger": "Before installing or enabling any third-party SKILL.md, rule pack, or MCP server config."
-    },
-    {
-      "id": "agy-fast-optimization",
-      "category": "performance",
-      "path": ".agent/skills/agy-fast-optimization/SKILL.md",
-      "trigger": "Large repository reads, iterative debugging, multi-file refactors, or quota-sensitive runs."
     },
     {
       "id": "systematic-debugging",

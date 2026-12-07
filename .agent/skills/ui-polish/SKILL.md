@@ -23,4 +23,4 @@ description: Use ONLY for auditing, refining, or animating an existing UI after 
 5. **Respect Reduced Motion:** Always honor `@media (prefers-reduced-motion: reduce)` by replacing spatial movement with instant changes or subtle opacity fades.
 
 ## Verification Handoff
-Delegate `.agents/agents/browser-subagent.md` as an isolated subagent to re-capture desktop/mobile screenshots and confirm every polish and motion change visually.
+Delegate Antigravity's built-in `browser` subagent (`/browser`) to re-capture desktop/mobile screenshots and confirm every polish and motion change visually.

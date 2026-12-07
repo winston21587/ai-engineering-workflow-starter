@@ -1,16 +1,16 @@
 # AGENTS.md — Master Entrypoint & Workspace Constitution
 
-> **AI MODEL BOOT DIRECTIVE (READ THIS FIRST)**
-> Treat this repository as an **executable modular workflow**, not passive documentation.
+> **AI MODEL BOOT DIRECTIVE (Google Antigravity / Gemini)**
+> Treat this repository as an **executable modular workflow** built on top of Antigravity's native commands (`/grill-me`, `/plan`, `/goal`, `/swarm`, `/browser`, `/learn`, `/compact`) and built-in subagents (`self`, `research`, `browser`, `image-generator`).
 > 1. Adopt all non-negotiable rules in this file (`AGENTS.md`) for the entire session.
-> 2. Load `WORKFLOW.md` to choose **Fast-Track Mode** (bug fix / `<= 2 files` / no contract change) or the **Full 6-Phase Loop** (new features / cross-module / contract changes).
-> 3. Use **progressive disclosure** (`workflow.manifest.json` + YAML frontmatter): load *only* the Agent Persona, Scoped Rule, or `SKILL.md` required for the current task.
+> 2. Load `WORKFLOW.md` to pick **Fast-Track Mode** (`<= 2` `src/` files, no contract change) or the **Full 6-Phase Loop**.
+> 3. Use **progressive disclosure** (`workflow.manifest.json` + YAML frontmatter): load *only* the custom rule, skill, or persona needed for the active task.
 > 4. For Full-Loop work, never write production code before `SPEC.md` or `implementation_plan.md` is approved.
 
 ---
 
 ## 1. Project Stack & Commands (Customize Per Repo)
-*Fill in per project, or run `.agent/skills/stack-selector/SKILL.md` using `docs/TECH_STACK_MATRIX.md`.*
+*Auto-populated by `scripts/install-workflow.mjs`, or run `.agent/skills/stack-selector/SKILL.md` using `docs/TECH_STACK_MATRIX.md`.*
 
 * **Application Type:** `<e.g., B2B SaaS / Offline-First POS / AI App / Portfolio>`
 * **Frontend:** `<e.g., Next.js + Tailwind CSS>`
@@ -28,19 +28,19 @@
 ## 2. Core Architectural Guardrails (Stateful Apps & Modular Monoliths)
 *Applies to stateful backend/SaaS/POS apps. Static sites, scripts, and simple single-table CRUD may skip Outbox/Hexagonal ceremony per `docs/TECH_STACK_MATRIX.md`.*
 1. **Domain-First Layout:** Organize business logic in `src/modules/<domain>/` split into `domain/`, `application/`, `infrastructure/`, `api/`, and `index.ts`.
-2. **Barrel Import Rule (Mechanically Enforced):** Modules may **ONLY** import from another module's `index.ts`. Never deep-import internals or query another module's DB tables (`node scripts/check-boundaries.mjs`).
-3. **Pure Domain Layer (Mechanically Enforced):** `domain/` must have zero imports from web frameworks, ORMs, or third-party SDKs.
-4. **Transactional Outbox & Idempotency:** Mutating endpoints and async consumers must enforce `idempotency_key`; persist state mutations and outgoing domain events in the same transaction.
-5. **Observability:** Propagate `correlation_id` across API handlers, structured logs, domain events, and background jobs.
+2. **Barrel Import Rule (Mechanically Enforced):** Cross-module imports may **ONLY** target `src/modules/<other>/index.ts`. Never deep-import internals or query another module's DB tables (`node scripts/check-boundaries.mjs`).
+3. **Pure Domain Layer (Mechanically Enforced):** `domain/` must have zero third-party packages or outer-layer imports (`application/`, `infrastructure/`, `api/`).
+4. **Independent `src/shared/` (Mechanically Enforced):** `src/shared/` must never import from `src/modules/`.
+5. **Transactional Outbox, Idempotency & Tracing:** Mutating endpoints and async consumers must enforce `idempotency_key`, persist state + outbox events in the same transaction, and propagate `correlation_id`.
 
 ---
 
-## 3. Orchestration, Fast-Track & Verification Protocol
-1. **Fast-Track vs. Full Loop:** Small bug fixes (`<= 2 files`, no contract/schema change) skip `SPEC.md` and `/plan`—fix directly with `vibesec`, scoped tests, and `node scripts/check-boundaries.mjs` (tag PRs `[fast-track]`). All other work requires approved `SPEC.md` and `implementation_plan.md`.
-2. **Strict File Ownership:** Never assign two parallel workers overlapping write scopes.
-3. **Mandatory 5-Line Worker Brief:** Specify **Objective**, **Owned Files (Write Scope)**, **Read-Only Context**, **Stop Rule**, and **Verification Command**.
-4. **Two-Strike Stop Rule:** If a build, lint, or test check fails twice on the same issue, **STOP** and escalate with: (1) **Invalid Assumption** (1 sentence), (2) **Diagnostic Check** (1 question or A/B choice), and (3) exact command output.
-5. **Isolated Subagent Offloading (`@verifier` Gate):** Workers never self-approve. Delegate `verifier`, `browser-subagent`, and `security-auditor` as **isolated subagents** (or separate clean sessions in tools without subagents) so test logs, screenshots, and audit outputs do not pollute main context.
+## 3. Native Antigravity Workflow Conventions
+1. **Fast-Track vs. Full Loop:** Small bug fixes (`<= 2` `src/` files, zero `index.ts`/contract changes) skip `SPEC.md` and `/plan`—use `systematic-debugging` + `vibesec` + scoped tests + `node scripts/check-boundaries.mjs` (tag PRs `[fast-track]`). All other work runs native `/grill-me` (`SPEC.md` via `docs/templates/SPEC.template.md`) and `/plan` (`implementation_plan.md` via `docs/templates/IMPLEMENTATION_PLAN.template.md`, locking `index.ts` contracts first).
+2. **Parallel `/swarm` Rules:** Never assign overlapping write scopes. Give every worker the 5-line brief in `docs/templates/SWARM_BRIEF.template.md` (**Objective**, **Owned Files**, **Read-Only Context**, **Stop Rule**, **Verification Command**).
+3. **Two-Strike Stop Rule:** If a build, lint, or test check fails twice on the same issue, **STOP** and escalate with: (1) **Invalid Assumption** (1 sentence), (2) **Diagnostic Check** (1 question or A/B choice), and (3) exact command output.
+4. **Isolated Subagent Verification (`@verifier` Gate):** Workers never self-approve. Delegate `.agents/agents/verifier.md` and `.agents/agents/security-auditor.md` via isolated `self` subagents, and visual UI checks via the built-in `browser` subagent, so logs/screenshots never pollute main context.
+5. **Compounding `/learn` Target:** Append project regressions/gotchas to `.agents/rules/learned-invariants.md` (graduate to a standalone skill only after 3+ occurrences).
 
 ---
 
@@ -55,5 +55,5 @@
 
 ## 5. `agy-fast-io` Hygiene Rules
 * **Targeted Reads Only:** Never scan `node_modules/`, `.git/`, `dist/`, `build/`, or lockfiles. Read only the exact files or line ranges needed.
-* **Scoped Verification:** Run targeted module tests and typechecks during iteration; reserve full suites for the isolated `@verifier` pass.
-* **Lean Context & Fresh Threads:** Keep `AGENTS.md` concise; load `.agents/` and `.agent/skills/` on demand, and open a fresh thread between planning and execution.
+* **Scoped Verification:** Run targeted module tests and typechecks during iteration; reserve full suites for isolated `@verifier`.
+* **Lean Context & Fresh Threads:** Keep `AGENTS.md` concise, start a fresh thread between `/plan` and `/goal` or `/swarm`, and use `/compact` when sessions grow long.
