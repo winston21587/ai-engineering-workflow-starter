@@ -45,6 +45,7 @@ const CORE_FILES = [
   ".cursorrules",
   "WORKFLOW.md",
   "workflow.manifest.json",
+  "scripts/check-boundaries.mjs",
 ];
 
 const CORE_DIRS = [

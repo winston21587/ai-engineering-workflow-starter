@@ -1,6 +1,11 @@
-# WORKFLOW.md — Executable 6-Phase Modular AI Engineering Router
+# WORKFLOW.md — Executable Modular AI Engineering Router
 
-When an AI model reads this repository, it must determine which phase the user is in and execute **only the modules required for that phase** (`agy-fast-io` progressive disclosure). Do not skip phases unless the user explicitly provides an approved artifact (`SPEC.md` or `implementation_plan.md`).
+When an AI model reads this repository, first pick the right track (`agy-fast-io` progressive disclosure):
+
+* **Track A — Fast-Track Mode (Small Bug Fix / `<= 2 Files` / No Contract or Schema Change):**
+  Skip Phases 2 & 3 (`SPEC.md` and `implementation_plan.md`). Read only the affected files + `.agents/rules/learned-invariants.md`, apply the fix with `.agent/skills/vibesec/SKILL.md`, run scoped tests + `node scripts/check-boundaries.mjs`, and tag the PR `[fast-track]`.
+* **Track B — Full 6-Phase Loop (New App, Feature, Cross-Module, or Contract Change):**
+  Follow Phases 1–6 below. Do not skip phases unless the user explicitly provides an approved `SPEC.md` or `implementation_plan.md`. See `docs/examples/orders-refund/` for a completed end-to-end example.
 
 ```text
 [ User Mentions Repo / Gives Prompt ]
@@ -90,6 +95,20 @@ Match subagent model strength to task complexity so quota isn't wasted on simple
 | **Fast / Read-Only** | Repo recon, targeted file discovery, symbol lookups | Read-only research subagents |
 | **Builder (Balanced)** | Scoped module implementation, UI polish, browser checks | `swarm-worker`, `browser-subagent`, `remote-agent` |
 | **Reasoning / Brain** | Discovery, contract locking, adversarial verification, security audits | `orchestrator-neon`, `verifier` (`@verifier`), `security-auditor` |
+
+---
+
+## Cross-Tool Portability (Antigravity vs. Claude Code, Cursor & Copilot)
+
+Slash commands like `/grill-me`, `/plan`, `/goal`, `/swarm`, `/learn`, Stitch MCP, and Browser Sub-Agent are **Google Antigravity-native** primitives. In other tools, invoke the exact same markdown files directly:
+
+| Workflow Concept | Google Antigravity | Claude Code | Cursor | GitHub Copilot |
+| :--- | :--- | :--- | :--- | :--- |
+| **Discovery** | `/grill-me` | `"Follow .agent/skills/grill-me/SKILL.md"` | `@grill-me/SKILL.md` in Composer | Reference `grill-me/SKILL.md` in Chat |
+| **Blueprint & Plan** | `/plan` | Plan Mode + `plan-and-contract/SKILL.md` | Composer Plan + `plan-and-contract` | Ask to write `implementation_plan.md` |
+| **Execution** | `/goal` or `/swarm` | Fresh session or Agent Teams / worktrees | New Composer chat per module | Scoped edits per module |
+| **Isolated Verification** | Isolated subagent (`@verifier`, `browser-subagent`, `security-auditor`) | Subagent (`Agent` tool) or separate clean session | Separate Composer review chat | Separate PR review / CLI check |
+| **Boundary Check** | `node scripts/check-boundaries.mjs` | `node scripts/check-boundaries.mjs` | `node scripts/check-boundaries.mjs` | CI + `node scripts/check-boundaries.mjs` |
 
 ---
 
