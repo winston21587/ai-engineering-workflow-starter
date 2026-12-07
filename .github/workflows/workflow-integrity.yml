@@ -1,0 +1,53 @@
+name: Workflow & Security Integrity
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  verify-modular-workflow:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify no committed .env secret files
+        run: |
+          if git ls-files | grep -E '(^|/)\.env(\..+)?$' | grep -v '\.env\.example$'; then
+            echo "ERROR: Secret .env file detected in git index!"
+            exit 1
+          fi
+
+      - name: Validate workflow.manifest.json and referenced modules
+        run: |
+          python3 - <<'EOF'
+          import json, os, sys
+
+          with open("workflow.manifest.json", "r", encoding="utf-8") as f:
+              manifest = json.load(f)
+
+          missing = []
+          for key in ["entrypoint"]:
+              p = manifest.get(key)
+              if p and not os.path.exists(p):
+                  missing.append(p)
+          for p in manifest.get("secondary_entrypoints", []):
+              if not os.path.exists(p):
+                  missing.append(p)
+          for section in ["agents", "rules", "skills"]:
+              for item in manifest.get(section, []):
+                  if not os.path.exists(item["path"]):
+                      missing.append(item["path"])
+          for p in manifest.get("docs", []):
+              if not os.path.exists(p):
+                  missing.append(p)
+
+          if missing:
+              print("Missing files referenced in workflow.manifest.json:")
+              for m in missing:
+                  print(f"  - {m}")
+              sys.exit(1)
+
+          print("All workflow.manifest.json references verified successfully.")
+          EOF
