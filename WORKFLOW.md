@@ -84,13 +84,17 @@ First pick the right track (`agy-fast-io` progressive disclosure):
 
 ---
 
-## Model-Tier Routing (Gemini / Antigravity)
+## Model & Thinking Effort Routing (Maximize Token Quota)
 
-| Tier | Recommended Use | Subagent / Task |
-| :--- | :--- | :--- |
-| **Fast / Read-Only** | Repo recon, targeted file discovery, symbol lookups | Built-in `research` subagent |
-| **Balanced (Builder)** | Scoped module edits, UI polish, browser checks | Native `/swarm` workers, built-in `browser` subagent |
-| **Reasoning (High)** | `/grill-me`, `/plan`, adversarial `@verifier`, security audits | Main session planning, isolated `verifier.md` & `security-auditor.md` |
+Match your Antigravity model tier and thinking effort to each stage—save High/XHigh reasoning for architecture and security, and use Fast/Medium for mechanical setup and spec-locked execution:
+
+| Stage / Task | Model Tier | Thinking Effort | Why |
+| :--- | :--- | :--- | :--- |
+| **Setup & Scaffolding** (`install-workflow.mjs`, `stack-selector`, `AGENTS.md` Section 1) | Fast / Flash (or Balanced) | **Low–Medium** | Mechanical CLI & matrix lookup; High effort wastes quota |
+| **Read-Only Recon & `/learn`** (`research` subagent, `.agents/rules/learned-invariants.md`) | Fast / Flash | **Low–Medium** | File discovery and 3-line invariant appends are lightweight |
+| **Fast-Track Bug Fix** (`<= 2` files) & **Phase 4 Execution** (`/goal`, `/swarm`, `ui-polish`, `browser`) | Balanced | **Medium** | Specs and `index.ts` contracts are already locked; escalate to **High** only on Strike 2 |
+| **Phase 2 & 3: `/grill-me` & `/plan`** (Discovery, architecture, contract lock) | Reasoning / Pro | **High** *(XHigh for complex multi-module)* | High-leverage stage—catching design flaws before coding saves 10x tokens |
+| **Phase 5: `@verifier` & `security-auditor`** (Isolated `self` subagent) | Reasoning / Pro | **High** | Adversarial review, IDOR checks, and edge-case hunting need deep reasoning |
 
 ---
 

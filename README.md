@@ -44,6 +44,21 @@ I want to build: [describe your app or feature].
 
 ---
 
+## Recommended Model & Thinking Effort (Maximize Token Quota)
+
+Switch your Antigravity model/effort by phase instead of leaving High/XHigh on all day:
+
+| Stage | Model Tier | Thinking Effort | Rule of Thumb |
+| :--- | :--- | :--- | :--- |
+| **Setup & Scaffolding** (CLI setup, `stack-selector`, copying modules) | Fast / Flash *(or Balanced)* | **Low–Medium** | Setup is mechanical—never burn High/XHigh here |
+| **Fast-Track Bug Fixes** (`<= 2` files) | Balanced | **Medium** | Escalate to **High** only if you hit Strike 2 |
+| **Discovery & Planning** (`/grill-me` -> `SPEC.md`, `/plan` -> contracts) | Reasoning / Pro | **High** *(XHigh for complex systems)* | Best ROI for heavy thinking—prevents rework |
+| **Execution** (Fresh thread -> `/goal`, `/swarm`, UI polish, `browser`) | Balanced | **Medium** | Specs are already locked; keep threads fresh (`/compact`) |
+| **Verification & Security** (Isolated `@verifier`, `security-auditor`) | Reasoning / Pro | **High** | Isolated subagents keep logs out of main context |
+| **Recon & `/learn`** (`research` subagent, `learned-invariants.md`) | Fast / Flash | **Low–Medium** | Lightweight lookups and 3-line invariant logs |
+
+---
+
 ## Day-to-Day Workflow (Native Antigravity Commands)
 
 Open your repo in **Google Antigravity**. It auto-discovers `AGENTS.md`, `GEMINI.md`, `.agents/rules/`, and `.agent/skills/` automatically—no manual agent/skill install needed.
