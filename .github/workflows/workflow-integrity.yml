@@ -19,11 +19,12 @@ jobs:
             exit 1
           fi
 
-      - name: Validate workflow.manifest.json and referenced modules
+      - name: Validate manifest, YAML frontmatter, and secret patterns
         run: |
           python3 - <<'EOF'
-          import json, os, sys
+          import glob, json, os, re, sys
 
+          # 1. Validate workflow.manifest.json & referenced paths
           with open("workflow.manifest.json", "r", encoding="utf-8") as f:
               manifest = json.load(f)
 
@@ -39,15 +40,68 @@ jobs:
               for item in manifest.get(section, []):
                   if not os.path.exists(item["path"]):
                       missing.append(item["path"])
-          for p in manifest.get("docs", []):
+          for p in manifest.get("docs", []) + manifest.get("templates", []):
               if not os.path.exists(p):
                   missing.append(p)
 
           if missing:
-              print("Missing files referenced in workflow.manifest.json:")
+              print("ERROR: Missing files referenced in workflow.manifest.json:")
               for m in missing:
                   print(f"  - {m}")
               sys.exit(1)
 
-          print("All workflow.manifest.json references verified successfully.")
+          # 2. Validate YAML frontmatter on all skills and rules
+          fm_errors = []
+          def check_frontmatter(path, required_keys):
+              with open(path, "r", encoding="utf-8") as f:
+                  text = f.read()
+              m = re.match(r"^---\r?\n(.*?)\r?\n---", text, re.DOTALL)
+              if not m:
+                  fm_errors.append(f"{path}: missing YAML frontmatter block")
+                  return
+              fm = m.group(1)
+              for k in required_keys:
+                  if not re.search(rf"(?m)^{k}:\s*\S+", fm):
+                      fm_errors.append(f"{path}: missing required frontmatter key '{k}'")
+
+          for skill_md in sorted(glob.glob(".agent/skills/*/SKILL.md")):
+              check_frontmatter(skill_md, ["name", "description"])
+          for rule_md in sorted(glob.glob(".agents/rules/*.md")):
+              check_frontmatter(rule_md, ["trigger", "description"])
+
+          if fm_errors:
+              print("ERROR: Frontmatter validation failed:")
+              for e in fm_errors:
+                  print(f"  - {e}")
+              sys.exit(1)
+
+          # 3. Lightweight secret-pattern scan across repository text files
+          secret_patterns = [
+              ("AWS Access Key", re.compile(r"\bAKIA[0-9A-Z]{16}\b")),
+              ("GitHub Token", re.compile(r"\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{36}\b")),
+              ("Private Key Block", re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----")),
+              ("OpenAI/Stripe Secret", re.compile(r"\b(?:sk-live-|sk-proj-)[A-Za-z0-9_-]{20,}\b")),
+          ]
+          skip_dirs = {".git", "node_modules", "dist", "build", ".next"}
+          leaks = []
+          for root, dirs, files in os.walk("."):
+              dirs[:] = [d for d in dirs if d not in skip_dirs]
+              for fname in files:
+                  fpath = os.path.join(root, fname)
+                  try:
+                      with open(fpath, "r", encoding="utf-8") as f:
+                          content = f.read()
+                  except (UnicodeDecodeError, OSError):
+                      continue
+                  for label, pat in secret_patterns:
+                      if pat.search(content):
+                          leaks.append(f"{fpath}: matched {label}")
+
+          if leaks:
+              print("ERROR: Potential hardcoded secrets detected:")
+              for leak in leaks:
+                  print(f"  - {leak}")
+              sys.exit(1)
+
+          print("All workflow.manifest.json references, YAML frontmatter, and secret scans passed.")
           EOF

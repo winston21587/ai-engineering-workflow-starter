@@ -11,7 +11,7 @@ When you reference this repository URL (or create a project from this template),
 
 ---
 
-## Quick Start: 2 Ways to Use This Workflow
+## Quick Start: 3 Ways to Use This Workflow
 
 ### Option A: Bootstrap a New Project (GitHub Template)
 1. Open `https://github.com/winston21587/ai-engineering-workflow-starter` and click **Use this template** -> **Create a new repository**.
@@ -19,7 +19,18 @@ When you reference this repository URL (or create a project from this template),
 3. Open the repo in Google Antigravity, Cursor, or Claude Code and populate **Section 1** of `AGENTS.md` (or ask the agent to run `stack-selector` with `docs/TECH_STACK_MATRIX.md`).
 4. Duplicate `src/modules/_template/` once per bounded context (e.g., `src/modules/orders/`, `src/modules/billing/`).
 
-### Option B: Activate by Mentioning the Repo URL in Any AI Session
+### Option B: Install Into an Existing Repository (Zero-Dependency Script)
+Clone this starter once, then inject the workflow entrypoints, agents, rules, skills, and templates into any existing project without touching your `src/` or `.env`:
+
+```bash
+# Preview what will be copied (safe dry run)
+node scripts/install-workflow.mjs --target /path/to/your-existing-repo --dry-run
+
+# Install workflow files (add --with-github to also copy PR template, Copilot rules & CI)
+node scripts/install-workflow.mjs --target /path/to/your-existing-repo --with-github
+```
+
+### Option C: Activate by Mentioning the Repo URL in Any AI Session
 Drop one of these copy-paste prompts into Gemini, Antigravity, or any repo-aware coding agent:
 
 **Start a New App or Feature (Full 6-Phase Loop):**
@@ -86,7 +97,7 @@ Follow this lifecycle on every project or non-trivial feature to keep AI output 
 
 ### Phase 6: Compound Knowledge (`/learn`)
 * Whenever you fix a tricky bug, framework quirk, or repeated review comment, run `/learn` (`.agent/skills/learn-and-compound/SKILL.md`).
-* Distill the rule into `.agents/rules/<name>.md` or a repeatable procedure into `.agent/skills/<name>/SKILL.md`, and register it in `workflow.manifest.json` and `WORKFLOW.md`—never bloat `AGENTS.md`.
+* Append one-off regressions and gotchas to `.agents/rules/learned-invariants.md` (only graduate to a standalone `.agent/skills/<name>/SKILL.md` after 3+ occurrences), and register any new rules/skills in `workflow.manifest.json` and `WORKFLOW.md`—never bloat `AGENTS.md`.
 
 ---
 
@@ -169,11 +180,12 @@ ai-engineering-workflow-starter/
 │   │   ├── security-auditor.md                     # Isolated subagent: two-layer (workspace + app) security review
 │   │   └── remote-agent.md                         # Long-running async execution agent in isolated cloud VMs
 │   │
-│   └── rules/                                      # 4 Scoped Rules (YAML frontmatter triggers; security lives in AGENTS.md)
+│   └── rules/                                      # 5 Scoped Rules (YAML frontmatter triggers; security lives in AGENTS.md)
 │       ├── hexagonal-boundaries.md                 # glob: src/modules/**/*
 │       ├── agy-fast-io.md                          # model_decision
 │       ├── transactional-outbox-idempotency.md     # model_decision
-│       └── monorepo-contracts.md                   # glob: packages/contracts/**/*, src/modules/*/index.ts
+│       ├── monorepo-contracts.md                   # glob: packages/contracts/**/*, src/modules/*/index.ts
+│       └── learned-invariants.md                   # model_decision: append-only project regression log (/learn)
 │
 ├── .agent/
 │   └── skills/                                     # 11 On-Demand Agent Skills (zero trigger overlap)
@@ -190,6 +202,7 @@ ai-engineering-workflow-starter/
 │       └── agy-fast-optimization/SKILL.md          # Performance: low-latency I/O, scoped tests & quota savings
 │
 ├── scripts/
+│   ├── install-workflow.mjs                        # Zero-dependency installer to inject workflow into existing repos
 │   ├── publish-github.ps1                          # Windows PowerShell helper to init & push with gh CLI
 │   └── publish-github.sh                           # macOS/Linux bash helper to init & push with gh CLI
 │
@@ -212,6 +225,6 @@ ai-engineering-workflow-starter/
 ## Multi-Model Auto-Discovery & CI Guardrails
 
 * **Cross-Model Entrypoints:** `AGENTS.md` (Master), `GEMINI.md` (Gemini / Antigravity), `CLAUDE.md` (Claude Code), `.cursorrules` (Cursor), and `.github/copilot-instructions.md` (GitHub Copilot).
-* **Automated CI Integrity (`.github/workflows/workflow-integrity.yml`):** Validates on every push and pull request that `workflow.manifest.json` is valid JSON, every referenced path exists on disk, and no `.env` secret files are tracked in git.
+* **Automated CI Integrity (`.github/workflows/workflow-integrity.yml`):** Validates on every push and pull request that `workflow.manifest.json` is valid JSON, every referenced path exists on disk, all skills/rules have valid YAML frontmatter, and no `.env` files or hardcoded secret patterns are committed.
 * **Zero-Trust Pull Request Gate (`.github/PULL_REQUEST_TEMPLATE.md`):** Enforces linked `SPEC.md` / `implementation_plan.md` approval, Hexagonal boundary isolation, transactional outbox & idempotency checks, security verification, isolated `@verifier` sign-off, and Browser Sub-Agent UI Vibe Checks.
 * **License:** Released under the [MIT License](LICENSE).

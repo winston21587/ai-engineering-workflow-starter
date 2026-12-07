@@ -98,6 +98,11 @@
         "packages/contracts/**/*",
         "src/modules/*/index.ts"
       ]
+    },
+    {
+      "id": "learned-invariants",
+      "path": ".agents/rules/learned-invariants.md",
+      "trigger": "model_decision"
     }
   ],
   "skills": [

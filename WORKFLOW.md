@@ -77,7 +77,19 @@ Load **only** the rows matching the active request (security invariants live in 
 | **Batch & route post-build feedback** | Phase 5: Verification | `.agents/agents/orchestrator-neon.md` | `.agents/rules/agy-fast-io.md` | `docs/templates/POST_BUILD_REVIEW.template.md` |
 | **Deep pre-release security / auth / billing / IDOR audit** | Phase 5: Verification | `.agents/agents/security-auditor.md` *(isolated subagent)* | `.agents/rules/transactional-outbox-idempotency.md` | `.agent/skills/trail-of-bits-audit/SKILL.md` |
 | **Vet third-party `SKILL.md` or MCP server** | Phase 5: Verification | `.agents/agents/security-auditor.md` *(isolated subagent)* | `.agents/rules/agy-fast-io.md` | `.agent/skills/skill-vault-vetting/SKILL.md` |
-| **Capture lessons learned / recurring fixes (`/learn`)** | Phase 6: Compound | `.agents/agents/orchestrator-neon.md` | `.agents/rules/agy-fast-io.md` | `.agent/skills/learn-and-compound/SKILL.md` |
+| **Capture lessons learned / recurring fixes (`/learn`)** | Phase 6: Compound | `.agents/agents/orchestrator-neon.md` | `.agents/rules/agy-fast-io.md`, `.agents/rules/learned-invariants.md` | `.agent/skills/learn-and-compound/SKILL.md` |
+
+---
+
+## Model-Tier Routing (Cost & Reasoning Hygiene)
+
+Match subagent model strength to task complexity so quota isn't wasted on simple reads and weak models aren't used for architecture or security:
+
+| Tier | Recommended Use | Agents |
+| :--- | :--- | :--- |
+| **Fast / Read-Only** | Repo recon, targeted file discovery, symbol lookups | Read-only research subagents |
+| **Builder (Balanced)** | Scoped module implementation, UI polish, browser checks | `swarm-worker`, `browser-subagent`, `remote-agent` |
+| **Reasoning / Brain** | Discovery, contract locking, adversarial verification, security audits | `orchestrator-neon`, `verifier` (`@verifier`), `security-auditor` |
 
 ---
 
@@ -118,4 +130,4 @@ Load **only** the rows matching the active request (security invariants live in 
 
 ### Phase 6: Compound Knowledge (`/learn`)
 * **Activate:** `.agent/skills/learn-and-compound/SKILL.md`.
-* **Deliverable:** Distill recurring bugs, architectural invariants, or repeatable workflows into `.agents/rules/*.md` or `.agent/skills/<name>/SKILL.md`, and register them in `workflow.manifest.json` and `WORKFLOW.md` (do not bloat `AGENTS.md`).
+* **Deliverable:** Append project-specific regressions/gotchas to `.agents/rules/learned-invariants.md` (graduate to `.agent/skills/<name>/SKILL.md` only after 3+ occurrences), and register any new rules/skills in `workflow.manifest.json` and `WORKFLOW.md` (do not bloat `AGENTS.md`).
