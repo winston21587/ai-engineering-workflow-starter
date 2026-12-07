@@ -1,91 +1,118 @@
 # AI Engineering Modular Workflow Starter
 
-A lean, zero-duplication **Google Antigravity + Gemini** workflow starter (`https://github.com/winston21587/ai-engineering-workflow-starter`) with **1-command setup**, Hexagonal Core starter scaffolding, and mechanical CI boundary enforcement.
-
-Built directly on Antigravity's **native slash commands** (`/grill-me`, `/plan`, `/goal`, `/swarm`, `/browser`, `/learn`, `/compact`) and **built-in subagents** (`self`, `research`, `browser`, `image-generator`)—only custom architecture, security, UI craft, testing, and adversarial verification modules are bundled.
+A lean, zero-duplication **Google Antigravity + Gemini** workflow starter (`https://github.com/winston21587/ai-engineering-workflow-starter`) with **1-command setup**, Hexagonal Core scaffolding, and mechanical CI boundary checks.
 
 > **Single Source of Truth:** [`AGENTS.md`](AGENTS.md) (~60 lines) holds all core rules. [`WORKFLOW.md`](WORKFLOW.md) maps native Antigravity commands to custom repo files. See [`docs/examples/orders-refund/`](docs/examples/orders-refund/) for an illustrative format sample.
 
 ---
 
-## 1-Command Setup (New or Existing Project)
+## Step-by-Step Walkthrough (Zero Guesswork)
 
-Zero npm dependencies, no cloning required.
+Follow these exact steps in order from minute 0 to a verified, shipped feature.
 
-### Add to an **Existing** Project (Auto-Detects Your Stack)
-Run inside your existing repo root:
+### Step 1: Install the Workflow (Model: Fast / Flash — Low–Medium Effort)
+Run **one** command in your terminal:
 
-```bash
-npx --yes github:winston21587/ai-engineering-workflow-starter --target .
-```
+* **Existing project** (run inside your repo root — auto-detects stack & fills `AGENTS.md` Section 1):
+  ```bash
+  npx --yes github:winston21587/ai-engineering-workflow-starter --target .
+  ```
+* **Brand-new project** (creates folder, `.env`, Hexagonal `src/` skeleton, and starter modules):
+  ```bash
+  npx --yes github:winston21587/ai-engineering-workflow-starter --new ./my-app --modules orders,billing
+  cd my-app
+  ```
+*(Optional flags: `--dry-run` to preview, `--no-github` to skip `.github/`, `--force` to overwrite.)*
 
-* Copies `AGENTS.md`, `GEMINI.md`, `WORKFLOW.md`, `workflow.manifest.json`, `.agents/`, `.agent/skills/`, `docs/templates/`, `scripts/check-boundaries.mjs`, and `.github/` (pass `--no-github` to skip `.github/`).
-* **Auto-fills `AGENTS.md` Section 1** from `package.json`, `pyproject.toml`, or `go.mod`.
-* Never touches existing `src/`, `.env`, or overwrites existing files (unless `--force`).
-* Optional: add `--modules orders,billing` to scaffold bounded-context modules, or `--dry-run` to preview first.
+### Step 2: Open in Antigravity & Check `AGENTS.md` Section 1 (Model: Fast / Flash — Low–Medium)
+1. Open the project folder in **Google Antigravity**. It auto-discovers `AGENTS.md`, `GEMINI.md`, `.agents/rules/`, and `.agent/skills/` automatically—no manual install needed.
+2. Check **Section 1** of `AGENTS.md`:
+   * If you used `--target .` on an existing project, your stack & commands are already filled in.
+   * If it's a brand-new project with `<placeholders>`, tell Antigravity:
+     ```text
+     Run .agent/skills/stack-selector/SKILL.md for my project: [1-sentence description].
+     Update Section 1 of AGENTS.md once we confirm.
+     ```
 
-### Start a **Brand-New** Project
-**Option A — 1-Command CLI (Fastest):**
-```bash
-npx --yes github:winston21587/ai-engineering-workflow-starter --new ./my-app --modules orders,billing
-cd my-app
-```
-Creates `./my-app` with the workflow, `src/` Hexagonal skeleton, `.env` (from `.env.example`), and `src/modules/{orders,billing}/`.
+### Step 3: Pick Your Track (Small Bug Fix vs. New Feature)
+* **Small bug fix (`<= 2` `src/` files, zero contract changes) -> Fast-Track Mode (Model: Balanced — Medium):**
+  Skip Steps 4 & 5. Paste:
+  ```text
+  Fast-track fix: [describe the bug]. Use systematic-debugging + vibesec + scoped test + node scripts/check-boundaries.mjs.
+  ```
+  Then jump straight to **Step 7** *(tag your PR title `[fast-track]`)*.
+* **New feature, new app, or cross-module work -> Continue to Step 4.**
 
-**Option B — GitHub Template:**
-Click **Use this template** on `https://github.com/winston21587/ai-engineering-workflow-starter`, clone, and copy `.env.example` to `.env`.
-
-**Option C — Prompt-Only (No Local Copy):**
+### Step 4: Discovery — Type `/grill-me` (Model: Reasoning / Pro — High)
+Switch to **High** thinking effort and type:
 ```text
-Read https://github.com/winston21587/ai-engineering-workflow-starter starting from AGENTS.md and WORKFLOW.md.
-Follow Fast-Track Mode (<=2 files, no contract change) or the Full 6-Phase Loop using native Antigravity commands.
-I want to build: [describe your app or feature].
+/grill-me I want to build: [describe your feature or app]. Save the final agreed spec to SPEC.md using docs/templates/SPEC.template.md.
 ```
+* Answer Antigravity's questions **one at a time** (it gives `(Recommended)` defaults).
+* **Done when:** `SPEC.md` is created and you agree with it.
+
+### Step 5: Blueprint & Contract Lock — Type `/plan` (Model: Reasoning / Pro — High / XHigh)
+Stay on **High** (or **XHigh** for complex multi-module features) and type:
+```text
+/plan Read SPEC.md and create implementation_plan.md using docs/templates/IMPLEMENTATION_PLAN.template.md. Lock src/modules/<domain>/index.ts contracts first. Do not write production code until I approve.
+```
+* *Building a brand-new UI?* Add: `Also use .agent/skills/frontend-design/SKILL.md to lock the visual thesis and mockup first.`
+* **Done when:** You review `implementation_plan.md`, leave any edits, and reply **"Approved"**.
+
+### Step 6: Execute in a Fresh Thread — Type `/goal` or `/swarm` (Model: Balanced — Medium)
+1. **Open a New Conversation** (fresh thread) and switch down to **Balanced — Medium effort** to save tokens.
+2. Pick one:
+   * **Single-track feature:**
+     ```text
+     /goal Implement the approved implementation_plan.md against SPEC.md. Run scoped tests and node scripts/check-boundaries.mjs as you go.
+     ```
+   * **Multiple independent modules (zero overlapping file writes):**
+     ```text
+     /swarm Execute implementation_plan.md in parallel. Give each worker a 5-line brief from docs/templates/SWARM_BRIEF.template.md with zero overlapping write scopes.
+     ```
+3. If any check fails **twice** on the same issue, the worker stops (Two-Strike Rule) and asks you to unblock—escalate to **High** effort only if needed.
+
+### Step 7: Verify (Isolated Subagents) & `/learn`
+1. **Code & Architecture QA (Model: Reasoning / Pro — High):**
+   ```text
+   Delegate .agents/agents/verifier.md as an isolated self subagent to verify this diff against SPEC.md with command receipts and node scripts/check-boundaries.mjs.
+   ```
+2. **If UI changed (Model: Balanced — Medium):**
+   ```text
+   /browser Inspect desktop and mobile states, capture screenshots, and apply .agent/skills/ui-polish/SKILL.md for any layout or motion issues.
+   ```
+3. **If auth, billing, webhooks, or sensitive data changed (Model: Reasoning / Pro — High):**
+   ```text
+   Delegate .agents/agents/security-auditor.md as an isolated self subagent with .agent/skills/trail-of-bits-audit/SKILL.md.
+   ```
+4. **Optional — Batch Follow-Up Fixes:** Copy `docs/templates/POST_BUILD_REVIEW.template.md` -> `POST_BUILD_REVIEW.md` to separate UI tweaks, single-module bugs, and contract changes cleanly.
+5. **Save Lessons (Model: Fast / Flash — Low–Medium):**
+   ```text
+   /learn Append the root cause and guardrail from this session to .agents/rules/learned-invariants.md.
+   ```
 
 ---
 
-## Recommended Model & Thinking Effort (Maximize Token Quota)
+## Model & Thinking Effort Cheat Sheet (Token Efficiency)
 
-Switch your Antigravity model/effort by phase instead of leaving High/XHigh on all day:
-
-| Stage | Model Tier | Thinking Effort | Rule of Thumb |
+| Step | Stage | Model Tier | Thinking Effort |
 | :--- | :--- | :--- | :--- |
-| **Setup & Scaffolding** (CLI setup, `stack-selector`, copying modules) | Fast / Flash *(or Balanced)* | **Low–Medium** | Setup is mechanical—never burn High/XHigh here |
-| **Fast-Track Bug Fixes** (`<= 2` files) | Balanced | **Medium** | Escalate to **High** only if you hit Strike 2 |
-| **Discovery & Planning** (`/grill-me` -> `SPEC.md`, `/plan` -> contracts) | Reasoning / Pro | **High** *(XHigh for complex systems)* | Best ROI for heavy thinking—prevents rework |
-| **Execution** (Fresh thread -> `/goal`, `/swarm`, UI polish, `browser`) | Balanced | **Medium** | Specs are already locked; keep threads fresh (`/compact`) |
-| **Verification & Security** (Isolated `@verifier`, `security-auditor`) | Reasoning / Pro | **High** | Isolated subagents keep logs out of main context |
-| **Recon & `/learn`** (`research` subagent, `learned-invariants.md`) | Fast / Flash | **Low–Medium** | Lightweight lookups and 3-line invariant logs |
-
----
-
-## Day-to-Day Workflow (Native Antigravity Commands)
-
-Open your repo in **Google Antigravity**. It auto-discovers `AGENTS.md`, `GEMINI.md`, `.agents/rules/`, and `.agent/skills/` automatically—no manual agent/skill install needed.
-
-### Small Bug Fix (`<= 2` `src/` files, zero contract changes) — Fast-Track Mode
-```text
-Fast-track fix: [describe bug]. Use systematic-debugging + vibesec + scoped test + boundary check.
-```
-Verify locally: `node scripts/check-boundaries.mjs` *(tag PR title `[fast-track]`)*.
-
-### New Feature or Multi-Module Build — Full 6-Phase Loop
-1. **Pick Stack (Greenfield Only):** Ask Gemini to run `.agent/skills/stack-selector/SKILL.md` to fill `AGENTS.md` Section 1.
-2. **Discover & Spec:** Run native **`/grill-me`** -> saves `SPEC.md` (`docs/templates/SPEC.template.md`).
-3. **Plan & Lock Contracts:** Run native **`/plan`** -> locks `src/modules/<domain>/index.ts` and writes `implementation_plan.md` -> **approve before coding**. *(For new UI, pair with `frontend-design` + built-in `image-generator` or Stitch MCP.)*
-4. **Execute (Fresh Thread or `/compact`):** Run native **`/goal`** (single-track) or **`/swarm`** (parallel zero-overlap workers using `docs/templates/SWARM_BRIEF.template.md`).
-5. **Verify (Isolated Subagents Only):** Delegate `.agents/agents/verifier.md` (`@verifier`) and `.agents/agents/security-auditor.md` via isolated `self` subagents, plus the built-in **`browser`** subagent (`/browser` + `ui-polish`) for UI changes. Run `node scripts/check-boundaries.mjs`.
-6. **Review & Compound:** Batch follow-ups via `docs/templates/POST_BUILD_REVIEW.template.md`. Run native **`/learn`** -> appends regressions to `.agents/rules/learned-invariants.md`.
+| **1–2** | Setup, `stack-selector`, `AGENTS.md` Section 1 | Fast / Flash *(or Balanced)* | **Low–Medium** |
+| **3** | Fast-Track bug fix (`<= 2` files) | Balanced | **Medium** *(High only on Strike 2)* |
+| **4–5** | `/grill-me` (`SPEC.md`) & `/plan` (`implementation_plan.md`) | Reasoning / Pro | **High** *(XHigh for complex systems)* |
+| **6** | Fresh thread -> `/goal`, `/swarm`, UI polish, `/browser` | Balanced | **Medium** |
+| **7a** | Isolated `@verifier` & `security-auditor` | Reasoning / Pro | **High** |
+| **7b** | `/learn` & read-only `research` recon | Fast / Flash | **Low–Medium** |
 
 ---
 
 ## Mechanical Guardrails & CI (`.github/workflows/workflow-integrity.yml`)
 
-* **Automated Script Tests (`npm test`):** Zero-dependency `node:test` suite testing single-line, multi-line, re-export, side-effect, dynamic `import()`, `require()`, `src/shared/` isolation, and installer auto-detection.
-* **Hexagonal, Shared & Barrel Boundaries:** `node scripts/check-boundaries.mjs` fails CI on cross-module deep imports, `src/shared/` -> `src/modules/` leaks, or external/outer-layer imports inside `domain/`.
-* **Manifest, UTF-8 & Non-Stub Check:** Validates `workflow.manifest.json`, confirms every referenced file exists, is valid UTF-8 (no NUL bytes), is `>= 80` bytes, and has zero `TODO`/`FIXME`/`TBD` stubs.
-* **YAML Frontmatter & Secret Checks:** Validates frontmatter on all 8 skills and 5 rules, blocks committed `.env` files, and scans for leaked key/token patterns.
-* **Strict PR Spec & Fast-Track Gate:** PRs modifying `src/` (outside `_template/`) must add/update `SPEC.md` or `implementation_plan.md` in the **same PR** (and not be `DRAFT`). PRs titled `[fast-track]` are mechanically checked for **`<= 2` `src/` files and zero contract (`index.ts`) changes**.
+Every push and PR automatically runs:
+* **`npm test`:** Zero-dependency `node:test` suite testing boundary rules (single-line, multi-line, dynamic `import()`, `require()`, `src/shared/` isolation), Antigravity rule frontmatter format, and installer auto-detection.
+* **`node scripts/check-boundaries.mjs`:** Fails CI on cross-module deep imports, `src/shared/` -> `src/modules/` leaks, or external/outer-layer imports inside `domain/`.
+* **Manifest, UTF-8, Non-Stub & Secret Checks:** Validates `workflow.manifest.json`, UTF-8 encoding, `>= 80`-byte non-stub content, YAML frontmatter, no `.env` commits, and secret-pattern scans.
+* **Strict PR Spec & Fast-Track Gate:** PRs modifying `src/` (outside `_template/`) must add/update `SPEC.md` or `implementation_plan.md` in the same PR (not `DRAFT`). `[fast-track]` PRs are mechanically checked for `<= 2` `src/` files and zero contract (`index.ts`) changes.
 
 ---
 

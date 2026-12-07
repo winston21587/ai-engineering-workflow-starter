@@ -1,8 +1,6 @@
 ---
 trigger: glob
-globs:
-  - "packages/contracts/**/*"
-  - "src/modules/*/index.ts"
+globs: packages/contracts/**/*, src/modules/*/index.ts
 description: Enforces compile-time contract stability before parallel /swarm execution.
 ---
 

@@ -1,7 +1,6 @@
 ---
 trigger: glob
-globs:
-  - "src/modules/**/*"
+globs: src/modules/**/*
 description: Enforces Modular Monolith domain-first layout, index.ts barrel imports, and pure Hexagonal Core domain rules.
 ---
 

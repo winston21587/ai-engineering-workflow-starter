@@ -149,3 +149,18 @@ test("install-workflow.mjs auto-detects stack in existing repo and scaffolds mod
     fs.rmSync(tmp, { recursive: true, force: true });
   }
 });
+
+test("all .agents/rules/*.md use Antigravity-compatible string globs (never YAML sequence)", () => {
+  const rulesDir = path.resolve(".agents/rules");
+  for (const name of fs.readdirSync(rulesDir)) {
+    if (!name.endsWith(".md")) continue;
+    const text = fs.readFileSync(path.join(rulesDir, name), "utf8");
+    const match = text.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+    assert.ok(match, `${name} must have YAML frontmatter`);
+    assert.doesNotMatch(
+      match[1],
+      /^globs:\s*$/m,
+      `${name}: 'globs' must be a single-line string, not a YAML sequence`
+    );
+  }
+});

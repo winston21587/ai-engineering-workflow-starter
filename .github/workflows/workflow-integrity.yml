@@ -99,6 +99,9 @@ jobs:
               check_frontmatter(skill_md, ["name", "description"])
           for rule_md in sorted(glob.glob(".agents/rules/*.md")):
               check_frontmatter(rule_md, ["trigger", "description"])
+              fm_text = re.match(r"^---\r?\n(.*?)\r?\n---", open(rule_md, encoding="utf-8").read(), re.DOTALL)
+              if fm_text and re.search(r"(?m)^globs:\s*$", fm_text.group(1)):
+                  fm_errors.append(f"{rule_md}: 'globs' must be a single-line string (not a YAML list)")
 
           if fm_errors:
               print("ERROR: Frontmatter validation failed:")
