@@ -1,0 +1,18 @@
+{
+  "name": "ai-engineering-workflow-starter",
+  "version": "2.2.0",
+  "description": "Modular AI software engineering workflow starter with Hexagonal boundary checks and zero-dependency installer.",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "ai-engineering-workflow-starter": "./scripts/install-workflow.mjs",
+    "init-ai-workflow": "./scripts/install-workflow.mjs"
+  },
+  "scripts": {
+    "check:boundaries": "node scripts/check-boundaries.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT"
+}
