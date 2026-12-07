@@ -1,6 +1,6 @@
 {
   "name": "ai-engineering-workflow-starter",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Modular AI software engineering workflow repository for Gemini 4 Neon Orchestrator, /swarm, Antigravity, and repo-aware coding agents.",
   "entrypoint": "AGENTS.md",
   "secondary_entrypoints": [
@@ -11,10 +11,11 @@
     ".github/copilot-instructions.md"
   ],
   "boot_protocol": [
-    "Read AGENTS.md first to adopt workspace invariants.",
+    "Read AGENTS.md first as the single source of truth for workspace invariants and security.",
     "Read WORKFLOW.md to identify the active engineering phase.",
-    "Load only matching agent personas, scoped rules, and skills on demand (progressive disclosure).",
-    "Never write production code before SPEC.md or implementation_plan.md is approved."
+    "Load only matching agent personas, scoped rules, and skills on demand via YAML frontmatter and this manifest.",
+    "Never write production code before SPEC.md or implementation_plan.md is approved.",
+    "Always delegate verifier, browser-subagent, and security-auditor as isolated subagents."
   ],
   "agents": [
     {
@@ -41,7 +42,7 @@
       "phases": [
         "verification"
       ],
-      "trigger": "Mandatory independent zero-trust QA pass after any code implementation before declaring completion."
+      "trigger": "Delegate as an isolated subagent for mandatory zero-trust QA after code implementation."
     },
     {
       "id": "browser-subagent",
@@ -50,7 +51,7 @@
         "verification",
         "ui-qa"
       ],
-      "trigger": "Whenever frontend UI, layouts, routes, or interactive flows are created or modified."
+      "trigger": "Delegate as an isolated subagent whenever frontend UI, layouts, or interactive flows change."
     },
     {
       "id": "security-auditor",
@@ -59,7 +60,7 @@
         "verification",
         "security"
       ],
-      "trigger": "Auditing auth, RBAC, billing, webhooks, sensitive data, or third-party skills and MCP servers."
+      "trigger": "Delegate as an isolated subagent for auth, RBAC, billing, webhooks, or third-party skill/MCP audits."
     },
     {
       "id": "remote-agent",
@@ -78,11 +79,6 @@
       "globs": [
         "src/modules/**/*"
       ]
-    },
-    {
-      "id": "security-non-negotiables",
-      "path": ".agents/rules/security-non-negotiables.md",
-      "trigger": "always_on"
     },
     {
       "id": "agy-fast-io",
@@ -139,43 +135,25 @@
       "id": "frontend-design",
       "category": "ui",
       "path": ".agent/skills/frontend-design/SKILL.md",
-      "trigger": "Creating a new frontend screen, web app, dashboard, or component library before writing UI code."
+      "trigger": "Greenfield UI builds, landing pages, portfolios, or design systems before writing frontend code (scope Stitch MCP here only)."
     },
     {
-      "id": "impeccable",
+      "id": "ui-polish",
       "category": "ui",
-      "path": ".agent/skills/impeccable/SKILL.md",
-      "trigger": "Auditing and refining an existing UI for visual polish, alignment, hierarchy, or screenshot feedback."
-    },
-    {
-      "id": "taste",
-      "category": "ui",
-      "path": ".agent/skills/taste/SKILL.md",
-      "trigger": "Building landing pages, portfolios, marketing sites, or brand-forward editorial interfaces."
-    },
-    {
-      "id": "uiux-designer",
-      "category": "ui",
-      "path": ".agent/skills/uiux-designer/SKILL.md",
-      "trigger": "Designing accessible UX flows, color palettes, font pairings, or WCAG 2.1 AA audits."
-    },
-    {
-      "id": "design-engineering",
-      "category": "ui",
-      "path": ".agent/skills/design-engineering/SKILL.md",
-      "trigger": "Implementing fluid micro-interactions, springs, transitions, and tactile interactive components."
+      "path": ".agent/skills/ui-polish/SKILL.md",
+      "trigger": "Auditing, refining, or animating an existing UI (spacing, alignment, states, springs, transitions, screenshot annotations)."
     },
     {
       "id": "trail-of-bits-audit",
       "category": "security",
       "path": ".agent/skills/trail-of-bits-audit/SKILL.md",
-      "trigger": "Deep threat modeling, static analysis, and access-control audit for auth, billing, or APIs."
+      "trigger": "Deep pre-release threat modeling, IDOR/business-logic audits, and static analysis runs via security-auditor."
     },
     {
       "id": "vibesec",
       "category": "security",
       "path": ".agent/skills/vibesec/SKILL.md",
-      "trigger": "Writing or reviewing backend routes, DB queries, auth logic, or frontend rendering."
+      "trigger": "Fast inline execution-time security guardrails while actively writing routes, queries, or handlers."
     },
     {
       "id": "skill-vault-vetting",
@@ -194,5 +172,11 @@
     "docs/ARCHITECTURE.md",
     "docs/TECH_STACK_MATRIX.md",
     "docs/AI_ENGINEERING_PLAYBOOK.md"
+  ],
+  "templates": [
+    "docs/templates/SPEC.template.md",
+    "docs/templates/IMPLEMENTATION_PLAN.template.md",
+    "docs/templates/SWARM_BRIEF.template.md",
+    "docs/templates/POST_BUILD_REVIEW.template.md"
   ]
 }

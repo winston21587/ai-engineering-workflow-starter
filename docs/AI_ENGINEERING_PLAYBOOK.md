@@ -20,7 +20,7 @@ Keep context windows lean by separating **always-on invariants** from **on-deman
 | Mechanism | Location | Loading Strategy & Use Case |
 | :--- | :--- | :--- |
 | **Workspace Constitution** | `AGENTS.md` / `GEMINI.md` | Always loaded. Defines stack, folder boundaries, commands, and non-negotiable guardrails. |
-| **Scoped Rules** | `.agents/rules/*.md` | Loaded via YAML frontmatter: `always_on` (mandatory invariants), `glob` (matching file patterns), `model_decision` (progressive disclosure), or `manual` (`@`-mention). |
+| **Scoped Rules** | `.agents/rules/*.md` | Loaded via YAML frontmatter: `glob` (matching file patterns), `model_decision` (progressive disclosure), or `manual` (`@`-mention). Always-on security invariants live solely in `AGENTS.md` to avoid double injection. |
 | **Agent Skills** | `.agent/skills/<name>/SKILL.md` | Multi-step procedures loaded **only** when the task matches the skill description. Prevents prompt bloat across 20+ workflows. |
 
 ---
@@ -31,12 +31,9 @@ Keep context windows lean by separating **always-on invariants** from **on-deman
 * **Mockup-Before-Code:** Generate visual mockups first (via Nano Banana or **Google Stitch via MCP**) before scaffolding React/Tailwind components.
 * **Browser Sub-Agent ("Vibe Check"):** Run the integrated Browser Sub-Agent to click flows, verify layouts, and capture screenshots/recordings as proof of correctness.
 * **Visual Annotation Prompting:** Annotate directly on screenshots to specify spacing, alignment, and hierarchy fixes instead of writing paragraphs of CSS instructions.
-* **Bundled UI Skills (`.agent/skills/`):**
-  * `frontend-design`: Commits to a clear visual thesis before writing UI code.
-  * `impeccable`: Audits and refines existing interfaces for polish and consistency.
-  * `taste`: Elevates typography, spacing, and layout for landing pages and portfolios.
-  * `uiux-designer`: Enforces curated palettes, font pairings, and accessibility (WCAG).
-  * `design-engineering`: Emil Kowalski-style fluid micro-interactions, springs, and motion design.
+* **Bundled UI Skills (`.agent/skills/`, consolidated for zero trigger overlap):**
+  * `frontend-design`: Greenfield UI builds, landing pages, portfolios, and design systems (visual thesis, scoped Stitch MCP mockups, editorial typography, color tokens, and WCAG 2.1 AA).
+  * `ui-polish`: Auditing, refining, or animating an existing UI (spacing/alignment/hierarchy/state audits, visual annotation fixes, Emil Kowalski-style springs, GPU-composited transitions, and `prefers-reduced-motion`).
 
 ### Engineering & Security Skills (`.agent/skills/`)
 * `trail-of-bits-audit`: Security auditing, static analysis, and backend/API vulnerability checks.

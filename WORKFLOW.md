@@ -24,7 +24,7 @@ When an AI model reads this repository, it must determine which phase the user i
 ┌────────────────────────────────────────────────────────┐
 │ PHASE 3: BLUEPRINT & CONTRACT LOCK (/plan)             │
 │ Agent: orchestrator-neon                               │
-│ Skills: plan-and-contract (+ frontend-design if UI)    │
+│ Skills: plan-and-contract (+ frontend-design if new UI)│
 │ Rules: hexagonal-boundaries, monorepo-contracts        │
 │ Output: implementation_plan.md + locked index.ts /     │
 │         packages/contracts [PAUSE FOR USER APPROVAL]   │
@@ -38,14 +38,14 @@ When an AI model reads this repository, it must determine which phase the user i
 │ Guardrails: Zero-overlap files, 5-line briefs,         │
 │             Two-Strike Stop Rule                       │
 └────────────────────────┬───────────────────────────────┘
-                         │
+                         │ (Delegate Isolated Subagents)
                          ▼
 ┌────────────────────────────────────────────────────────┐
-│ PHASE 5: ZERO-TRUST VERIFICATION (@verifier)           │
-│ Agents: verifier + browser-subagent (UI Vibe Check) +  │
-│         security-auditor (sensitive/auth/payment code) │
-│ Skills: impeccable, trail-of-bits-audit, vibesec       │
-│ Output: Passing checks + screenshots/audit report      │
+│ PHASE 5: ZERO-TRUST VERIFICATION & POST-BUILD REVIEW   │
+│ Isolated Subagents (NEVER inline in Orchestrator):     │
+│   verifier + browser-subagent + security-auditor       │
+│ Skills: ui-polish, trail-of-bits-audit, vibesec        │
+│ Output: Passing checks + POST_BUILD_REVIEW.md routing  │
 └────────────────────────┬───────────────────────────────┘
                          │
                          ▼
@@ -60,23 +60,23 @@ When an AI model reads this repository, it must determine which phase the user i
 
 ## Modular Routing Table (User Intent -> Exact File Paths)
 
-Load **only** the rows matching the active request (do not bulk-read unused files):
+Load **only** the rows matching the active request (security invariants live in `AGENTS.md` and are always active):
 
 | User Intent / Trigger | Target Phase | Agent Persona(s) | Scoped Rule(s) | Skill(s) & Reference Doc(s) |
 | :--- | :--- | :--- | :--- | :--- |
-| **Boot / first contact with repo** | Phase 1: Boot | `.agents/agents/orchestrator-neon.md` | `.agents/rules/security-non-negotiables.md`, `.agents/rules/agy-fast-io.md` | `AGENTS.md`, `workflow.manifest.json` |
-| **Start a greenfield project / pick a tech stack** | Phase 2: Discovery | `.agents/agents/orchestrator-neon.md` | `.agents/rules/security-non-negotiables.md`, `.agents/rules/agy-fast-io.md` | `.agent/skills/stack-selector/SKILL.md`, `.agent/skills/grill-me/SKILL.md`, `docs/TECH_STACK_MATRIX.md` |
-| **Add a feature / resolve ambiguous requirements (`/grill-me`)** | Phase 2: Discovery | `.agents/agents/orchestrator-neon.md` | `.agents/rules/security-non-negotiables.md`, `.agents/rules/agy-fast-io.md` | `.agent/skills/grill-me/SKILL.md`, `docs/templates/SPEC.template.md` |
+| **Boot / first contact with repo** | Phase 1: Boot | `.agents/agents/orchestrator-neon.md` | `.agents/rules/agy-fast-io.md` | `AGENTS.md`, `workflow.manifest.json` |
+| **Start a greenfield project / pick a tech stack** | Phase 2: Discovery | `.agents/agents/orchestrator-neon.md` | `.agents/rules/agy-fast-io.md` | `.agent/skills/stack-selector/SKILL.md`, `.agent/skills/grill-me/SKILL.md`, `docs/TECH_STACK_MATRIX.md` |
+| **Add a feature / resolve ambiguous requirements (`/grill-me`)** | Phase 2: Discovery | `.agents/agents/orchestrator-neon.md` | `.agents/rules/agy-fast-io.md` | `.agent/skills/grill-me/SKILL.md`, `docs/templates/SPEC.template.md` |
 | **Plan approved `SPEC.md` & lock contracts (`/plan`)** | Phase 3: Blueprint | `.agents/agents/orchestrator-neon.md` | `.agents/rules/hexagonal-boundaries.md`, `.agents/rules/monorepo-contracts.md`, `.agents/rules/transactional-outbox-idempotency.md` | `.agent/skills/plan-and-contract/SKILL.md`, `docs/ARCHITECTURE.md`, `docs/templates/IMPLEMENTATION_PLAN.template.md` |
-| **Design new UI, landing page, or palette before coding** | Phase 3: Blueprint | `.agents/agents/orchestrator-neon.md` | `.agents/rules/security-non-negotiables.md` | `.agent/skills/frontend-design/SKILL.md`, `.agent/skills/taste/SKILL.md`, `.agent/skills/uiux-designer/SKILL.md`, `docs/AI_ENGINEERING_PLAYBOOK.md` |
-| **Single-track execution (`/goal`)** | Phase 4: Execution | `.agents/agents/swarm-worker.md` | `.agents/rules/hexagonal-boundaries.md`, `.agents/rules/security-non-negotiables.md`, `.agents/rules/agy-fast-io.md`, `.agents/rules/transactional-outbox-idempotency.md` | `.agent/skills/agy-fast-optimization/SKILL.md`, `.agent/skills/vibesec/SKILL.md` |
-| **Parallel multi-agent execution (`/swarm`)** | Phase 4: Execution | `.agents/agents/orchestrator-neon.md`, `.agents/agents/swarm-worker.md` | `.agents/rules/hexagonal-boundaries.md`, `.agents/rules/monorepo-contracts.md`, `.agents/rules/security-non-negotiables.md`, `.agents/rules/agy-fast-io.md` | `.agent/skills/swarm-orchestration/SKILL.md`, `.agent/skills/agy-fast-optimization/SKILL.md`, `.agent/skills/vibesec/SKILL.md`, `docs/templates/SWARM_BRIEF.template.md` |
-| **Implement frontend motion & micro-interactions** | Phase 4: Execution | `.agents/agents/swarm-worker.md` | `.agents/rules/security-non-negotiables.md` | `.agent/skills/design-engineering/SKILL.md`, `.agent/skills/uiux-designer/SKILL.md` |
-| **Offload long-running refactor / cloud PR** | Phase 4: Execution | `.agents/agents/remote-agent.md` | `.agents/rules/hexagonal-boundaries.md`, `.agents/rules/security-non-negotiables.md` | `.agent/skills/agy-fast-optimization/SKILL.md`, `.agent/skills/vibesec/SKILL.md` |
-| **Verify completed implementation (`@verifier`)** | Phase 5: Verification | `.agents/agents/verifier.md` | `.agents/rules/hexagonal-boundaries.md`, `.agents/rules/monorepo-contracts.md`, `.agents/rules/security-non-negotiables.md` | `.agent/skills/vibesec/SKILL.md`, `.agent/skills/agy-fast-optimization/SKILL.md` |
-| **Visual UI Vibe Check / polish existing UI** | Phase 5: Verification | `.agents/agents/browser-subagent.md` | `.agents/rules/security-non-negotiables.md` | `.agent/skills/impeccable/SKILL.md`, `.agent/skills/uiux-designer/SKILL.md` |
-| **Deep security / auth / billing / webhook audit** | Phase 5: Verification | `.agents/agents/security-auditor.md` | `.agents/rules/security-non-negotiables.md`, `.agents/rules/transactional-outbox-idempotency.md` | `.agent/skills/trail-of-bits-audit/SKILL.md`, `.agent/skills/vibesec/SKILL.md` |
-| **Vet third-party `SKILL.md` or MCP server** | Phase 5: Verification | `.agents/agents/security-auditor.md` | `.agents/rules/security-non-negotiables.md` | `.agent/skills/skill-vault-vetting/SKILL.md` |
+| **Greenfield UI build, landing page, or design system** | Phase 3: Blueprint | `.agents/agents/orchestrator-neon.md` | `.agents/rules/agy-fast-io.md` | `.agent/skills/frontend-design/SKILL.md`, `docs/AI_ENGINEERING_PLAYBOOK.md` |
+| **Single-track execution (`/goal`)** | Phase 4: Execution | `.agents/agents/swarm-worker.md` | `.agents/rules/hexagonal-boundaries.md`, `.agents/rules/agy-fast-io.md`, `.agents/rules/transactional-outbox-idempotency.md` | `.agent/skills/agy-fast-optimization/SKILL.md`, `.agent/skills/vibesec/SKILL.md` |
+| **Parallel multi-agent execution (`/swarm`)** | Phase 4: Execution | `.agents/agents/orchestrator-neon.md`, `.agents/agents/swarm-worker.md` | `.agents/rules/hexagonal-boundaries.md`, `.agents/rules/monorepo-contracts.md`, `.agents/rules/agy-fast-io.md` | `.agent/skills/swarm-orchestration/SKILL.md`, `.agent/skills/agy-fast-optimization/SKILL.md`, `.agent/skills/vibesec/SKILL.md`, `docs/templates/SWARM_BRIEF.template.md` |
+| **Offload long-running refactor / cloud PR** | Phase 4: Execution | `.agents/agents/remote-agent.md` | `.agents/rules/hexagonal-boundaries.md` | `.agent/skills/agy-fast-optimization/SKILL.md`, `.agent/skills/vibesec/SKILL.md` |
+| **Verify completed implementation (`@verifier`)** | Phase 5: Verification | `.agents/agents/verifier.md` *(isolated subagent)* | `.agents/rules/hexagonal-boundaries.md`, `.agents/rules/monorepo-contracts.md` | `.agent/skills/vibesec/SKILL.md`, `.agent/skills/agy-fast-optimization/SKILL.md` |
+| **Audit, polish, or animate an existing UI / review annotations** | Phase 5: Verification | `.agents/agents/browser-subagent.md` *(isolated subagent)* | `.agents/rules/agy-fast-io.md` | `.agent/skills/ui-polish/SKILL.md`, `docs/templates/POST_BUILD_REVIEW.template.md` |
+| **Batch & route post-build feedback** | Phase 5: Verification | `.agents/agents/orchestrator-neon.md` | `.agents/rules/agy-fast-io.md` | `docs/templates/POST_BUILD_REVIEW.template.md` |
+| **Deep pre-release security / auth / billing / IDOR audit** | Phase 5: Verification | `.agents/agents/security-auditor.md` *(isolated subagent)* | `.agents/rules/transactional-outbox-idempotency.md` | `.agent/skills/trail-of-bits-audit/SKILL.md` |
+| **Vet third-party `SKILL.md` or MCP server** | Phase 5: Verification | `.agents/agents/security-auditor.md` *(isolated subagent)* | `.agents/rules/agy-fast-io.md` | `.agent/skills/skill-vault-vetting/SKILL.md` |
 | **Capture lessons learned / recurring fixes (`/learn`)** | Phase 6: Compound | `.agents/agents/orchestrator-neon.md` | `.agents/rules/agy-fast-io.md` | `.agent/skills/learn-and-compound/SKILL.md` |
 
 ---
@@ -84,38 +84,38 @@ Load **only** the rows matching the active request (do not bulk-read unused file
 ## Phase-by-Phase Execution Instructions
 
 ### Phase 1: Boot
-1. Read `AGENTS.md` (workspace constitution), `workflow.manifest.json` (module registry), and **Section 1** of `AGENTS.md` (project stack & commands config).
-2. Match the user's request to a row in the **Modular Routing Table** above.
-3. Load only the listed agent persona(s), scoped rule(s), and skill(s).
-4. Explicitly state to the user which **Phase**, **Agent Persona**, **Rules**, and **Skills** are active.
+1. Read `AGENTS.md` (single source of truth for workspace invariants and security), `workflow.manifest.json`, and **Section 1** of `AGENTS.md` (project stack & commands).
+2. Match the user's request to a row in the **Modular Routing Table** above and load only the listed files.
+3. Explicitly state to the user which **Phase**, **Agent Persona**, **Rules**, and **Skills** are active.
 
 ### Phase 2: Discovery (`/grill-me`)
 * **Activate:** `.agents/agents/orchestrator-neon.md` + `.agent/skills/grill-me/SKILL.md`.
-* **If greenfield project:** Also load `.agent/skills/stack-selector/SKILL.md` and `docs/TECH_STACK_MATRIX.md` to select and populate stack config in `AGENTS.md` Section 1.
+* **If greenfield project:** Also load `.agent/skills/stack-selector/SKILL.md` and `docs/TECH_STACK_MATRIX.md` to populate `AGENTS.md` Section 1.
 * **Deliverable:** Write `SPEC.md` using `docs/templates/SPEC.template.md`.
 
 ### Phase 3: Blueprint & Contract Lock (`/plan`)
 * **Activate:** `.agents/agents/orchestrator-neon.md` + `.agent/skills/plan-and-contract/SKILL.md` + `docs/ARCHITECTURE.md`.
 * **Rules:** `.agents/rules/hexagonal-boundaries.md`, `.agents/rules/monorepo-contracts.md`, `.agents/rules/transactional-outbox-idempotency.md`.
-* **If UI work is included:** Load `.agent/skills/frontend-design/SKILL.md` (plus `taste` / `uiux-designer` as needed) to commit to a visual thesis and mockup before writing code.
+* **If building greenfield UI:** Load `.agent/skills/frontend-design/SKILL.md` (scoping Stitch MCP tools to this skill only) to commit to a visual thesis, color/WCAG tokens, and mockup before writing code.
 * **Deliverable:** Write `implementation_plan.md` using `docs/templates/IMPLEMENTATION_PLAN.template.md` and lock shared DTOs in `index.ts` / `packages/contracts/`. **Stop and wait for explicit user approval.**
 
 ### Phase 4: Execution (`/goal` or `/swarm`)
 * **Context Hygiene:** Recommend opening a **fresh conversation thread** referencing the approved `SPEC.md` and `implementation_plan.md`.
-* **Choose Execution Mode:**
-  * **`/goal` (Single-Track):** Use for sequential, tightly coupled work or small focused features.
-  * **`/swarm` (Parallel Zero-Overlap):** Use when `implementation_plan.md` defines independent tasks with zero overlapping file writes. Give every worker a mandatory 5-line brief via `docs/templates/SWARM_BRIEF.template.md`.
-  * **Remote Agent:** Use `.agents/agents/remote-agent.md` for long-running async refactors in an isolated cloud VM.
-* **Activate:** `.agents/agents/swarm-worker.md` + `.agent/skills/swarm-orchestration/SKILL.md` (when fanning out) + `.agent/skills/agy-fast-optimization/SKILL.md` + `.agent/skills/vibesec/SKILL.md`.
-* **UI Polish (when editing frontend):** Load `.agent/skills/design-engineering/SKILL.md` and `.agent/skills/uiux-designer/SKILL.md`.
+* **Execution Modes:**
+  * **`/goal` (Single-Track):** Sequential, tightly coupled work or small focused features.
+  * **`/swarm` (Parallel Zero-Overlap):** Independent tasks with zero overlapping file writes, each given a 5-line brief via `docs/templates/SWARM_BRIEF.template.md`.
+  * **Remote Agent:** `.agents/agents/remote-agent.md` for long-running async refactors in an isolated cloud VM.
+* **Activate:** `.agents/agents/swarm-worker.md` + `.agent/skills/swarm-orchestration/SKILL.md` (for `/swarm`) + `.agent/skills/agy-fast-optimization/SKILL.md` + `.agent/skills/vibesec/SKILL.md` (inline coding guardrails).
+* **Refining or animating existing UI:** Load `.agent/skills/ui-polish/SKILL.md`.
 * **Guardrail:** Enforce the **Two-Strike Stop Rule** — halt and escalate to `orchestrator-neon` after two failed attempts on the same issue.
 
-### Phase 5: Zero-Trust Verification (`@verifier`)
-* **Activate:** `.agents/agents/verifier.md` (mandatory independent QA pass).
-* **For UI changes:** Run `.agents/agents/browser-subagent.md` (UI Vibe Check) + `.agent/skills/impeccable/SKILL.md`.
-* **For auth, billing, webhooks, sensitive data, or third-party skills/MCP:** Run `.agents/agents/security-auditor.md` + `.agent/skills/trail-of-bits-audit/SKILL.md` (and `skill-vault-vetting` for Layer 1 audits).
-* **Rule:** Execution workers never self-approve.
+### Phase 5: Zero-Trust Verification & Post-Build Review (Isolated Subagents Only)
+* **Mandatory Isolated Subagent Offloading:** Always delegate `verifier`, `browser-subagent`, and `security-auditor` as **isolated subagents**—never run them inline in the main Orchestrator thread—so bulky test logs, screenshots, and static analysis outputs never pollute main context. Return only concise `PASS` / `CHANGES REQUESTED` summaries and artifact paths to the Orchestrator.
+* **Core QA Gate:** Delegate `.agents/agents/verifier.md` (`@verifier`). Execution workers never self-approve.
+* **UI Changes:** Delegate `.agents/agents/browser-subagent.md` (UI Vibe Check) + `.agent/skills/ui-polish/SKILL.md`.
+* **Auth, Billing, Webhooks, or Pre-Release Audits:** Delegate `.agents/agents/security-auditor.md` + `.agent/skills/trail-of-bits-audit/SKILL.md` (and `skill-vault-vetting` for Layer 1 skill/MCP audits).
+* **Post-Build Review Routing:** After verification artifacts are ready, use `docs/templates/POST_BUILD_REVIEW.template.md` to batch feedback by scope (UI annotations -> `browser-subagent` + `ui-polish`; single-module fixes -> CLI/IDE; contract/flow changes -> `orchestrator-neon` + fresh thread).
 
 ### Phase 6: Compound Knowledge (`/learn`)
 * **Activate:** `.agent/skills/learn-and-compound/SKILL.md`.
-* **Deliverable:** Distill recurring bugs, architectural invariants, or repeatable workflows into new/updated rules in `.agents/rules/*.md` or skills in `.agent/skills/<name>/SKILL.md`, and register them in `workflow.manifest.json`, `AGENTS.md` (Section 6), and this routing table.
+* **Deliverable:** Distill recurring bugs, architectural invariants, or repeatable workflows into `.agents/rules/*.md` or `.agent/skills/<name>/SKILL.md`, and register them in `workflow.manifest.json` and `WORKFLOW.md` (do not bloat `AGENTS.md`).

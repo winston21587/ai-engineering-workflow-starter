@@ -1,6 +1,6 @@
 ---
 name: trail-of-bits-audit
-description: Deep security auditing skill inspired by Trail of Bits practices. Performs threat modeling, static analysis checks, auth/access-control review, and backend/API vulnerability assessment.
+description: Use ONLY for deep, pre-release threat modeling, cross-endpoint IDOR and business-logic invariant audits, cryptographic review, and static analysis runs (Semgrep/CodeQL/dependency audits) delegated to security-auditor. Do NOT use for quick inline coding guardrails while writing individual handlers (use vibesec instead).
 ---
 
 # Skill: Trail of Bits-Style Security Audit

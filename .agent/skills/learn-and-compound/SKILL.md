@@ -14,5 +14,5 @@ description: Use after fixing a tricky bug, resolving an architectural edge case
    * **Always-on or file-scoped constraint (short invariant)** -> Add or update a rule in `.agents/rules/<rule-name>.md` with appropriate YAML frontmatter (`glob`, `model_decision`, or `manual`).
    * **Repeatable multi-step workflow** -> Create or update `.agent/skills/<skill-name>/SKILL.md`.
    * **Core architectural decision** -> Append an Architecture Decision Record (ADR) note to `docs/ARCHITECTURE.md`.
-3. **Keep Context Lean:** Never bloat `AGENTS.md` with niche edge cases—register new rules/skills in `AGENTS.md`'s Modular Routing Table and `workflow.manifest.json` instead.
+3. **Keep Context Lean:** Never bloat `AGENTS.md` with niche edge cases—register new rules/skills in `workflow.manifest.json` and `WORKFLOW.md`'s Modular Routing Table instead.
 4. **Confirm with User:** Show the concise diff of the new rule or skill before saving.

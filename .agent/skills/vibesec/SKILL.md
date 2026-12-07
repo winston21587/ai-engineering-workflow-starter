@@ -1,6 +1,6 @@
 ---
 name: vibesec
-description: Fast, practical security guardrails against the most common AI-generated code vulnerabilities (injection, broken auth, insecure defaults, secret leaks, XSS/CSRF).
+description: Use ONLY for fast, inline execution-time security guardrails while actively writing or reviewing individual routes, queries, handlers, or frontend templates. Do NOT use for deep pre-release threat modeling, cross-endpoint IDOR/business-logic audits, or static analysis runs (use trail-of-bits-audit instead).
 ---
 
 # Skill: VibeSec (AI-Generated Code Security Guardrails)

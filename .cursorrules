@@ -1,8 +1,8 @@
 # Cursor Auto-Discovery Rules
-Always read `AGENTS.md` first, then follow `WORKFLOW.md` for phase routing.
+Always read `AGENTS.md` first (workspace constitution & security single source of truth), then follow `WORKFLOW.md` for phase routing.
 Use progressive disclosure: load only the specific files in `.agents/agents/`, `.agents/rules/`, and `.agent/skills/<name>/SKILL.md` required for the current task (see `workflow.manifest.json`).
 Enforce:
 - Spec & Plan before production code (`/grill-me` -> `SPEC.md`, `/plan` -> `implementation_plan.md`).
 - Modular Monolith + Hexagonal Core (`index.ts` barrel imports only; pure `domain/`).
-- Non-negotiable security invariants (no hardcoded secrets, strict schema validation, server-side RBAC/tenant isolation, parameterized queries).
-- Two-Strike Stop Rule and independent `@verifier` QA pass.
+- Non-negotiable security invariants in `AGENTS.md` Section 4 (no hardcoded secrets, strict schema validation, server-side RBAC/tenant isolation, parameterized queries).
+- Two-Strike Stop Rule and isolated subagent offloading for `@verifier`, `browser-subagent`, and `security-auditor`.
