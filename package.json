@@ -9,6 +9,7 @@
     "init-ai-workflow": "./scripts/install-workflow.mjs"
   },
   "scripts": {
+    "test": "node --test scripts/test-scripts.mjs",
     "check:boundaries": "node scripts/check-boundaries.mjs"
   },
   "engines": {

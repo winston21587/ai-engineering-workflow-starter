@@ -9,56 +9,56 @@ When an AI model reads this repository, first pick the right track (`agy-fast-io
 
 ```text
 [ User Mentions Repo / Gives Prompt ]
-                 │
-                 ▼
-┌────────────────────────────────────────────────────────┐
-│ PHASE 1: BOOT                                          │
-│ Read AGENTS.md, workflow.manifest.json & stack config  │
-│ Identify intent -> Load ONLY needed modules on demand  │
-└────────────────────────┬───────────────────────────────┘
-                         │
-                         ▼
-┌────────────────────────────────────────────────────────┐
-│ PHASE 2: DISCOVERY (/grill-me)                         │
-│ Agent: orchestrator-neon                               │
-│ Skills: grill-me (+ stack-selector if new project)     │
-│ Output: SPEC.md                                        │
-└────────────────────────┬───────────────────────────────┘
-                         │
-                         ▼
-┌────────────────────────────────────────────────────────┐
-│ PHASE 3: BLUEPRINT & CONTRACT LOCK (/plan)             │
-│ Agent: orchestrator-neon                               │
-│ Skills: plan-and-contract (+ frontend-design if new UI)│
-│ Rules: hexagonal-boundaries, monorepo-contracts        │
-│ Output: implementation_plan.md + locked index.ts /     │
-│         packages/contracts [PAUSE FOR USER APPROVAL]   │
-└────────────────────────┬───────────────────────────────┘
-                         │ (Recommend Fresh Thread)
-                         ▼
-┌────────────────────────────────────────────────────────┐
-│ PHASE 4: EXECUTION (/goal OR /swarm)                   │
-│ /goal: single-track focus | /swarm: parallel workers   │
-│ Agent: swarm-worker (or remote-agent for cloud VM)     │
-│ Guardrails: Zero-overlap files, 5-line briefs,         │
-│             Two-Strike Stop Rule                       │
-└────────────────────────┬───────────────────────────────┘
-                         │ (Delegate Isolated Subagents)
-                         ▼
-┌────────────────────────────────────────────────────────┐
-│ PHASE 5: ZERO-TRUST VERIFICATION & POST-BUILD REVIEW   │
-│ Isolated Subagents (NEVER inline in Orchestrator):     │
-│   verifier + browser-subagent + security-auditor       │
-│ Skills: ui-polish, trail-of-bits-audit, vibesec        │
-│ Output: Passing checks + POST_BUILD_REVIEW.md routing  │
-└────────────────────────┬───────────────────────────────┘
-                         │
-                         ▼
-┌────────────────────────────────────────────────────────┐
-│ PHASE 6: COMPOUND KNOWLEDGE (/learn)                   │
-│ Skill: learn-and-compound                              │
-│ Output: New rule in .agents/rules/ or skill update     │
-└────────────────────────────────────────────────────────┘
+                 |
+                 v
++--------------------------------------------------------+
+| PHASE 1: BOOT                                          |
+| Read AGENTS.md, workflow.manifest.json & stack config  |
+| Identify intent -> Load ONLY needed modules on demand  |
++------------------------+-------------------------------+
+                         |
+                         v
++--------------------------------------------------------+
+| PHASE 2: DISCOVERY (/grill-me)                         |
+| Agent: orchestrator-neon                               |
+| Skills: grill-me (+ stack-selector if new project)     |
+| Output: SPEC.md                                        |
++------------------------+-------------------------------+
+                         |
+                         v
++--------------------------------------------------------+
+| PHASE 3: BLUEPRINT & CONTRACT LOCK (/plan)             |
+| Agent: orchestrator-neon                               |
+| Skills: plan-and-contract (+ frontend-design if new UI)|
+| Rules: hexagonal-boundaries, monorepo-contracts        |
+| Output: implementation_plan.md + locked index.ts /     |
+|         packages/contracts [PAUSE FOR USER APPROVAL]   |
++------------------------+-------------------------------+
+                         | (Recommend Fresh Thread)
+                         v
++--------------------------------------------------------+
+| PHASE 4: EXECUTION (/goal OR /swarm)                   |
+| /goal: single-track focus | /swarm: parallel workers   |
+| Agent: swarm-worker (or remote-agent for cloud VM)     |
+| Guardrails: Zero-overlap files, 5-line briefs,         |
+|             Two-Strike Stop Rule                       |
++------------------------+-------------------------------+
+                         | (Delegate Isolated Subagents)
+                         v
++--------------------------------------------------------+
+| PHASE 5: ZERO-TRUST VERIFICATION & POST-BUILD REVIEW   |
+| Isolated Subagents (NEVER inline in Orchestrator):     |
+|   verifier + browser-subagent + security-auditor       |
+| Skills: ui-polish, trail-of-bits-audit, vibesec        |
+| Output: Passing checks + POST_BUILD_REVIEW.md routing  |
++------------------------+-------------------------------+
+                         |
+                         v
++--------------------------------------------------------+
+| PHASE 6: COMPOUND KNOWLEDGE (/learn)                   |
+| Skill: learn-and-compound                              |
+| Output: New rule in .agents/rules/ or skill update     |
++--------------------------------------------------------+
 ```
 
 ---

@@ -69,11 +69,11 @@ Verify locally: `node scripts/check-boundaries.mjs` *(tag PR title `[fast-track]
 ## Mechanical Guardrails & CI (`.github/workflows/workflow-integrity.yml`)
 
 Every push and PR automatically enforces:
-* **Hexagonal & Barrel Boundaries:** `node scripts/check-boundaries.mjs` fails CI on cross-module deep imports or framework/ORM/SDK imports inside `domain/`.
-* **Manifest & Non-Stub Check:** Validates `workflow.manifest.json`, confirms every referenced file exists, is `>= 80` bytes, and has zero `TODO`/`FIXME`/`TBD` stubs.
-* **YAML Frontmatter Check:** Validates `name`/`description` on all 13 skills and `trigger`/`description` on all 5 rules.
-* **Secret & `.env` Protection:** Blocks committed `.env` files and scans for common leaked key/token patterns.
-* **PR Spec Gate:** PRs touching `src/` outside `_template/` require `SPEC.md` or `implementation_plan.md` unless titled `[fast-track]`.
+* **Automated Script Tests (`npm test`):** Zero-dependency `node:test` suite covering single-line, multi-line, re-export, side-effect, dynamic `import()`, `require()`, `src/shared/` isolation, and installer auto-detection.
+* **Hexagonal, Shared & Barrel Boundaries:** `node scripts/check-boundaries.mjs` fails CI on cross-module deep imports, `src/shared/` -> `src/modules/` leaks, or external/outer-layer imports inside `domain/`.
+* **Manifest, UTF-8 & Non-Stub Check:** Validates `workflow.manifest.json`, confirms every referenced file exists, is valid UTF-8 (no NUL bytes), is `>= 80` bytes, and has zero `TODO`/`FIXME`/`TBD` stubs.
+* **YAML Frontmatter & Secret Checks:** Validates frontmatter on all 13 skills and 5 rules, blocks committed `.env` files, and scans for leaked key/token patterns.
+* **Strict PR Spec & Fast-Track Gate:** PRs modifying `src/` (outside `_template/`) must add/update `SPEC.md` or `implementation_plan.md` in the **same PR** (and not be `DRAFT`). PRs titled `[fast-track]` are mechanically checked for **`<= 2` `src/` files and zero contract (`index.ts`) changes**.
 
 ---
 
@@ -113,7 +113,8 @@ ai-engineering-workflow-starter/
 │   └── examples/orders-refund/             # Completed end-to-end worked example (SPEC, plan, post-build review)
 ├── scripts/
 │   ├── install-workflow.mjs                # 1-command installer (--target existing | --new project | --modules)
-│   ├── check-boundaries.mjs                # Mechanical Hexagonal & barrel-import enforcer (zero deps)
+│   ├── check-boundaries.mjs                # Mechanical Hexagonal, shared & barrel-import enforcer (zero deps)
+│   ├── test-scripts.mjs                    # Automated node:test suite (`npm test`, zero deps)
 │   └── publish-github.{ps1,sh}             # GitHub publish helpers
 └── src/                                    # Hexagonal Core starter skeleton (main.ts, shared/, modules/_template/)
 ```

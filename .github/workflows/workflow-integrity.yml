@@ -26,15 +26,18 @@ jobs:
             exit 1
           fi
 
-      - name: Enforce Hexagonal & Barrel Boundaries
+      - name: Run zero-dependency script tests (boundary checker + installer)
+        run: npm test
+
+      - name: Enforce Hexagonal, Shared & Barrel Boundaries
         run: node scripts/check-boundaries.mjs
 
-      - name: Validate manifest, non-stub content, YAML frontmatter, and secrets
+      - name: Validate manifest, UTF-8 encoding, non-stub content, frontmatter & secrets
         run: |
           python3 - <<'EOF'
           import glob, json, os, re, sys
 
-          # 1. Validate workflow.manifest.json, referenced paths, and non-stub content
+          # 1. Validate workflow.manifest.json, paths, UTF-8 encoding, and non-stub content
           with open("workflow.manifest.json", "r", encoding="utf-8") as f:
               manifest = json.load(f)
 
@@ -48,28 +51,33 @@ jobs:
           referenced.extend(manifest.get("docs", []))
           referenced.extend(manifest.get("templates", []))
 
-          missing = []
-          stubs = []
+          missing, bad_files = [], []
           for p in referenced:
               if not os.path.exists(p):
                   missing.append(p)
                   continue
-              size = os.path.getsize(p)
-              if size < 80:
-                  stubs.append(f"{p} ({size} bytes — likely empty or stub)")
-              else:
-                  with open(p, "r", encoding="utf-8") as fh:
-                      if re.search(r"\b(?:TODO|FIXME|TBD)\b", fh.read()):
-                          stubs.append(f"{p} (contains TODO/FIXME/TBD stub)")
+              raw = open(p, "rb").read()
+              if b"\x00" in raw:
+                  bad_files.append(f"{p} (contains NUL bytes / binary)")
+                  continue
+              try:
+                  text = raw.decode("utf-8")
+              except UnicodeDecodeError as exc:
+                  bad_files.append(f"{p} (invalid UTF-8: {exc})")
+                  continue
+              if len(raw) < 80:
+                  bad_files.append(f"{p} ({len(raw)} bytes -- likely empty or stub)")
+              elif re.search(r"\b(?:TODO|FIXME|TBD)\b", text):
+                  bad_files.append(f"{p} (contains TODO/FIXME/TBD stub)")
 
           if missing:
               print("ERROR: Missing files referenced in workflow.manifest.json:")
               for m in missing:
                   print(f"  - {m}")
               sys.exit(1)
-          if stubs:
-              print("ERROR: Stub or empty files referenced in workflow.manifest.json:")
-              for s in stubs:
+          if bad_files:
+              print("ERROR: Invalid or stub files referenced in workflow.manifest.json:")
+              for s in bad_files:
                   print(f"  - {s}")
               sys.exit(1)
 
@@ -126,23 +134,47 @@ jobs:
                   print(f"  - {leak}")
               sys.exit(1)
 
-          print("All manifest paths, non-stub checks, YAML frontmatter, and secret scans passed.")
+          print("All manifest paths, UTF-8, non-stub checks, YAML frontmatter, and secret scans passed.")
           EOF
 
-      - name: Enforce SPEC/Plan gate on non-fast-track src/ PRs
+      - name: Enforce SPEC/Plan & Fast-Track limits on src/ PRs
         if: github.event_name == 'pull_request'
         env:
           PR_TITLE: ${{ github.event.pull_request.title }}
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
-          if echo "$PR_TITLE" | grep -qi '\[fast-track\]'; then
-            echo "Fast-Track PR detected — skipping SPEC.md/implementation_plan.md gate."
+          CHANGED_SRC=$(git diff --name-only "$BASE_SHA" "$HEAD_SHA" -- src/ | grep -v '^src/modules/_template/' || true)
+          if [ -z "$CHANGED_SRC" ]; then
+            echo "No application src/ changes -- skipping spec gate."
             exit 0
           fi
-          CHANGED_SRC=$(git diff --name-only "$BASE_SHA" "$HEAD_SHA" -- src/ | grep -v '^src/modules/_template/' || true)
-          if [ -n "$CHANGED_SRC" ] && [ ! -f "SPEC.md" ] && [ ! -f "implementation_plan.md" ]; then
-            echo "ERROR: PR modifies src/ without SPEC.md or implementation_plan.md (add [fast-track] to PR title for small <=2-file fixes)."
+
+          SRC_COUNT=$(echo "$CHANGED_SRC" | wc -l | tr -d ' ')
+          CHANGED_CONTRACTS=$(git diff --name-only "$BASE_SHA" "$HEAD_SHA" -- 'src/modules/*/index.ts' 'packages/contracts/' || true)
+
+          if echo "$PR_TITLE" | grep -qi '\[fast-track\]'; then
+            if [ "$SRC_COUNT" -gt 2 ]; then
+              echo "ERROR: [fast-track] PR touches $SRC_COUNT src/ files (limit is <= 2). Use the Full 6-Phase Loop with SPEC.md and implementation_plan.md."
+              exit 1
+            fi
+            if [ -n "$CHANGED_CONTRACTS" ]; then
+              echo "ERROR: [fast-track] PR modifies public contracts ($CHANGED_CONTRACTS). Contract changes require SPEC.md and /plan."
+              exit 1
+            fi
+            echo "Fast-Track PR gate passed ($SRC_COUNT src/ file(s), 0 contract changes)."
+            exit 0
+          fi
+
+          CHANGED_DOCS=$(git diff --name-only "$BASE_SHA" "$HEAD_SHA" -- SPEC.md implementation_plan.md || true)
+          if [ -z "$CHANGED_DOCS" ]; then
+            echo "ERROR: PR modifies src/ without adding or updating SPEC.md or implementation_plan.md in this PR (use [fast-track] only for <= 2-file fixes with no contract change)."
             exit 1
           fi
-          echo "PR spec/plan gate passed."
+
+          if [ -f "implementation_plan.md" ] && grep -qE '\*\*Status:\*\*.*DRAFT' implementation_plan.md; then
+            echo "ERROR: implementation_plan.md is still marked DRAFT. Mark APPROVED after review before merging."
+            exit 1
+          fi
+
+          echo "PR spec/plan diff gate passed."

@@ -1,4 +1,6 @@
-# POST_BUILD_REVIEW.md — Worked Example: Idempotent Order Refund
+# POST_BUILD_REVIEW.md — Illustrative Example: Idempotent Order Refund
+
+> **Illustrative Format Sample:** Hand-written example showing how to fill out `POST_BUILD_REVIEW.template.md` (no application code or screenshot binaries are shipped in this template repo).
 
 * **Feature / Build:** `feat/orders-refund`
 * **Linked Spec / Plan:** `docs/examples/orders-refund/SPEC.md` / `implementation_plan.md`
