@@ -19,6 +19,6 @@ else
   echo ""
   echo "Git repository initialized locally."
   echo "Install GitHub CLI (gh) or add your remote manually:"
-  echo "  git remote add origin https://github.com/<your-username>/$REPO_NAME.git"
+  echo "  git remote add origin https://github.com/winston21587/$REPO_NAME.git"
   echo "  git push -u origin main"
 fi

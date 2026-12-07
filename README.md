@@ -2,16 +2,114 @@
 
 A lean, self-bootstrapping **Modular AI Software Engineering Workflow Repository** built as a reusable GitHub Template for **Gemini 4 Neon Orchestrator + `/swarm`**, **Google Antigravity**, and any repo-aware AI coding agent (Claude Code, Cursor, GitHub Copilot).
 
+**Repository URL:** `https://github.com/winston21587/ai-engineering-workflow-starter`
+
 When you reference this repository URL (or create a project from this template), the AI automatically:
-1. Reads `AGENTS.md` (lean single source of truth for workspace invariants and security) and `WORKFLOW.md` first.
+1. Reads `AGENTS.md` (single source of truth for workspace invariants and security) and `WORKFLOW.md` first.
 2. Uses native YAML frontmatter indexing and `workflow.manifest.json` (`agy-fast-io` progressive disclosure) to load **only** the specific **Agent Personas**, **Scoped Rules**, and **Agent Skills** required for your active task—preventing context bloat and skill trigger collisions.
-3. Delegates `verifier`, `browser-subagent`, and `security-auditor` as **isolated subagents** so test logs, screenshots, and audit reports never pollute the main Orchestrator thread.
+3. Delegates `verifier`, `browser-subagent`, and `security-auditor` as **isolated subagents** so bulky test logs, screenshots, and audit reports never pollute the main Orchestrator thread.
 
 ---
 
-## How to Use This Repo
+## Quick Start: 2 Ways to Use This Workflow
 
-### 1. Initialize, Push to GitHub, and Enable **Template repository**
+### Option A: Bootstrap a New Project (GitHub Template)
+1. Open `https://github.com/winston21587/ai-engineering-workflow-starter` and click **Use this template** -> **Create a new repository**.
+2. Clone your new repo locally and copy `.env.example` to `.env` (never commit `.env`).
+3. Open the repo in Google Antigravity, Cursor, or Claude Code and populate **Section 1** of `AGENTS.md` (or ask the agent to run `stack-selector` with `docs/TECH_STACK_MATRIX.md`).
+4. Duplicate `src/modules/_template/` once per bounded context (e.g., `src/modules/orders/`, `src/modules/billing/`).
+
+### Option B: Activate by Mentioning the Repo URL in Any AI Session
+Drop one of these copy-paste prompts into Gemini, Antigravity, or any repo-aware coding agent:
+
+**Start a New App or Feature (Full 6-Phase Loop):**
+```text
+Read https://github.com/winston21587/ai-engineering-workflow-starter starting from AGENTS.md and WORKFLOW.md.
+Use workflow.manifest.json for progressive disclosure (agy-fast-io) and strictly follow the 6-phase modular workflow.
+Do not write production code before SPEC.md and implementation_plan.md are approved.
+I want to build: [describe your app or feature here].
+```
+
+**Audit & Polish an Existing UI (Isolated Visual Verification):**
+```text
+Read https://github.com/winston21587/ai-engineering-workflow-starter starting from AGENTS.md.
+Delegate .agents/agents/browser-subagent.md as an isolated subagent with .agent/skills/ui-polish/SKILL.md to review my UI and capture screenshots.
+```
+
+**Run a Pre-Release Security Audit (Isolated Security Subagent):**
+```text
+Read https://github.com/winston21587/ai-engineering-workflow-starter starting from AGENTS.md.
+Delegate .agents/agents/security-auditor.md as an isolated subagent and run .agent/skills/trail-of-bits-audit/SKILL.md against my current PR.
+```
+
+---
+
+## How to Run the 6-Phase Workflow (Step-by-Step)
+
+Follow this lifecycle on every project or non-trivial feature to keep AI output fast, deterministic, and low-bug:
+
+### Phase 1: Boot & Stack Setup
+* On first contact, the AI reads `AGENTS.md` + `WORKFLOW.md` + `workflow.manifest.json` and announces which Phase, Agent, Rules, and Skills are active.
+* For a **greenfield project**, run `.agent/skills/stack-selector/SKILL.md` (`docs/TECH_STACK_MATRIX.md`) to choose your stack and fill in **Section 1 of `AGENTS.md`** (app type, stack, and exact `typecheck` / `test` / `lint` / `build` commands).
+
+### Phase 2: Discovery (`/grill-me` -> `SPEC.md`)
+* Start with `/grill-me` before writing any plan or code.
+* The `orchestrator-neon` agent inspects existing code first, then interviews you **one question at a time** with `(Recommended)` defaults until requirements, roles, edge cases, and non-goals are locked.
+* **Output:** `SPEC.md` (based on `docs/templates/SPEC.template.md`).
+
+### Phase 3: Blueprint & Contract Lock (`/plan` -> `implementation_plan.md`)
+* Once `SPEC.md` is confirmed, run `/plan`.
+* The Orchestrator maps bounded contexts (`src/modules/<domain>/`), locks shared DTOs and `index.ts` public contracts, and partitions file ownership with **zero write overlap**.
+* **If building greenfield UI:** Activate `.agent/skills/frontend-design/SKILL.md` (with Stitch MCP scoped strictly to this phase) to lock your visual thesis, color/WCAG tokens, and mockup before scaffolding components.
+* **Hard Gate:** Review `implementation_plan.md`, leave inline edits, and approve it before any production code is written.
+
+### Phase 4: Execution (Fresh Thread -> `/goal` or `/swarm`)
+* **Context Hygiene:** Open a **fresh conversation thread** referencing your approved `SPEC.md` and `implementation_plan.md` so execution starts with zero planning chatter.
+* **Pick the right execution mode:**
+  * Use **`/goal`** for single-track, sequential, or tightly coupled tasks.
+  * Use **`/swarm`** when `implementation_plan.md` has independent modules with **zero overlapping file writes**. Every worker receives a mandatory 5-line brief (`docs/templates/SWARM_BRIEF.template.md`).
+  * Use **`remote-agent`** for long-running refactors or migrations in an isolated cloud VM.
+* **Guardrails active during execution:**
+  * `vibesec` runs inline on routes, queries, and handlers.
+  * **Two-Strike Stop Rule:** If a build, lint, or test check fails twice on the same issue, workers **STOP** and escalate to `orchestrator-neon` instead of burning quota in a retry loop.
+
+### Phase 5: Zero-Trust Verification & Post-Build Review (Isolated Subagents)
+* Execution workers **never self-approve**. Always delegate verification as **isolated subagents** (never inline in the main Orchestrator thread):
+  * **`@verifier` (`.agents/agents/verifier.md`):** Runs typechecks, scoped + full tests, Hexagonal barrel-import checks, and `SPEC.md` acceptance checks.
+  * **`browser-subagent` + `ui-polish`:** Launches the app, tests desktop/mobile/empty/error states, captures screenshots, and polishes spacing, hierarchy, and springs/motion.
+  * **`security-auditor` + `trail-of-bits-audit`:** Runs pre-release threat modeling, IDOR/tenant isolation checks, and static analysis on auth, billing, or webhook code.
+* **Batching Follow-Up Fixes (`POST_BUILD_REVIEW.md`):**
+  * Copy `docs/templates/POST_BUILD_REVIEW.template.md` after verification completes instead of dumping mixed feedback into one chat thread:
+    1. **UI & visual annotations (no contract change)** -> route to isolated `browser-subagent` + `ui-polish`.
+    2. **Single-module logic fixes (no contract change)** -> route to Antigravity CLI (`agy`) or IDE with a scoped verify command.
+    3. **Flow or cross-module contract changes** -> route back to `orchestrator-neon` to update `SPEC.md` / `implementation_plan.md` / `index.ts`, then open a fresh thread.
+
+### Phase 6: Compound Knowledge (`/learn`)
+* Whenever you fix a tricky bug, framework quirk, or repeated review comment, run `/learn` (`.agent/skills/learn-and-compound/SKILL.md`).
+* Distill the rule into `.agents/rules/<name>.md` or a repeatable procedure into `.agent/skills/<name>/SKILL.md`, and register it in `workflow.manifest.json` and `WORKFLOW.md`—never bloat `AGENTS.md`.
+
+---
+
+## Workflow Cheat Sheet
+
+| What You Want to Do | Command / Artifact | Active Agent / Skill |
+| :--- | :--- | :--- |
+| Pick a stack for a new app | `AGENTS.md` Section 1 | `orchestrator-neon` + `stack-selector` |
+| Clarify requirements | `/grill-me` -> `SPEC.md` | `orchestrator-neon` + `grill-me` |
+| Lock architecture & contracts | `/plan` -> `implementation_plan.md` | `orchestrator-neon` + `plan-and-contract` |
+| Design greenfield UI / landing page | Mockup-before-code | `orchestrator-neon` + `frontend-design` (Stitch MCP scoped here) |
+| Build sequentially | Fresh thread -> `/goal` | `swarm-worker` + `vibesec` + `agy-fast-optimization` |
+| Build modules in parallel | Fresh thread -> `/swarm` | `orchestrator-neon` + `swarm-worker` + `swarm-orchestration` |
+| Verify code & architecture | Isolated subagent | `verifier` (`@verifier`) |
+| Test & polish existing UI / motion | Isolated subagent | `browser-subagent` + `ui-polish` |
+| Batch & route post-build feedback | `POST_BUILD_REVIEW.md` | `docs/templates/POST_BUILD_REVIEW.template.md` |
+| Pre-release security / IDOR audit | Isolated subagent | `security-auditor` + `trail-of-bits-audit` |
+| Vet a 3rd-party skill or MCP server | Before installing | `security-auditor` + `skill-vault-vetting` |
+| Save a recurring lesson | `/learn` | `learn-and-compound` |
+
+---
+
+## Publish & Enable as a GitHub Template (`winston21587`)
 
 Run the following commands from the repository root:
 
@@ -20,38 +118,12 @@ cd ai-engineering-workflow-starter
 git init -b main
 git add .
 git commit -m "chore: initial modular AI engineering workflow starter"
-gh repo create ai-engineering-workflow-starter --public --source=. --remote=origin --push
+gh repo create winston21587/ai-engineering-workflow-starter --public --source=. --remote=origin --push
 ```
 
-> **Tip:** You can also use the bundled publish helpers: `./scripts/publish-github.sh` (macOS/Linux) or `.\scripts\publish-github.ps1` (Windows PowerShell).
+> **Tip:** You can also run `./scripts/publish-github.sh` (macOS/Linux) or `.\scripts\publish-github.ps1` (Windows PowerShell).
 
-Next, open your repository on GitHub -> **Settings** -> **General** -> check **Template repository**. Every new project can now be bootstrapped in one click via **Use this template**.
-
-### 2. Copy-Paste Prompt Template (Mentioning the GitHub URL)
-
-Drop this prompt into any future Gemini, Google Antigravity, or repo-aware AI session to activate the full modular workflow automatically:
-
-```text
-Read https://github.com/<your-username>/ai-engineering-workflow-starter starting from AGENTS.md and WORKFLOW.md.
-Use workflow.manifest.json for progressive disclosure (agy-fast-io) and strictly follow the 6-phase modular workflow.
-Do not write production code before SPEC.md and implementation_plan.md are approved.
-I want to build: [describe your app or feature here].
-```
-
-To invoke a specific isolated subagent directly on an existing codebase:
-
-```text
-Read https://github.com/<your-username>/ai-engineering-workflow-starter starting from AGENTS.md.
-Delegate .agents/agents/security-auditor.md as an isolated subagent and run trail-of-bits-audit against my current PR.
-```
-
-### 3. Customize Section 1 of `AGENTS.md` for a New Project
-
-When starting a repository from this template:
-1. Open `AGENTS.md` and replace the placeholders in **Section 1: Project Stack & Commands** — or ask the AI to run `.agent/skills/stack-selector/SKILL.md` using `docs/TECH_STACK_MATRIX.md`.
-2. Copy `.env.example` to `.env` locally (never commit `.env`).
-3. Duplicate `src/modules/_template/` once per bounded context (e.g., `src/modules/orders/`, `src/modules/billing/`).
-4. Start discovery with `/grill-me` -> `SPEC.md`, then `/plan` -> `implementation_plan.md`. After isolated verification finishes, use `docs/templates/POST_BUILD_REVIEW.template.md` to batch and route follow-up feedback.
+Then open `https://github.com/winston21587/ai-engineering-workflow-starter/settings` -> **General** -> check **Template repository**.
 
 ---
 

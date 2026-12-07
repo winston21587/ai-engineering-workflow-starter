@@ -24,6 +24,6 @@ if (Get-Command gh -ErrorAction SilentlyContinue) {
     Write-Host ""
     Write-Host "Git repository initialized locally."
     Write-Host "Install GitHub CLI (gh) or add your remote manually:"
-    Write-Host "  git remote add origin https://github.com/<your-username>/$RepoName.git"
+    Write-Host "  git remote add origin https://github.com/winston21587/$RepoName.git"
     Write-Host "  git push -u origin main"
 }
