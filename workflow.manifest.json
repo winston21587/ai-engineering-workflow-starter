@@ -171,6 +171,18 @@
       "category": "performance",
       "path": ".agent/skills/agy-fast-optimization/SKILL.md",
       "trigger": "Large repository reads, iterative debugging, multi-file refactors, or quota-sensitive runs."
+    },
+    {
+      "id": "systematic-debugging",
+      "category": "testing",
+      "path": ".agent/skills/systematic-debugging/SKILL.md",
+      "trigger": "Diagnosing a failing test, runtime error, crash, or Fast-Track bug fix (reproduce -> isolate -> regression test -> fix)."
+    },
+    {
+      "id": "testing-and-tdd",
+      "category": "testing",
+      "path": ".agent/skills/testing-and-tdd/SKILL.md",
+      "trigger": "Authoring unit, integration, contract, or E2E test suites for new features or refactors (TDD red-green-refactor)."
     }
   ],
   "docs": [

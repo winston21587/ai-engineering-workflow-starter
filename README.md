@@ -25,7 +25,7 @@ You don't need to edit the workflow files—just know what stays as-is vs. what 
 | :--- | :--- | :--- |
 | `AGENTS.md` | **Edit Section 1** | Fill in your project's stack & `install` / `typecheck` / `test` / `lint` / `build` commands |
 | `GEMINI.md`, `CLAUDE.md`, `.cursorrules`, `.github/copilot-instructions.md` | **Keep as-is** | Auto-discovery pointers so your AI tool loads `AGENTS.md` automatically |
-| `WORKFLOW.md`, `workflow.manifest.json`, `.agents/`, `.agent/skills/` | **Keep as-is** | The workflow engine (6 agents, 5 rules, 11 skills loaded on demand) |
+| `WORKFLOW.md`, `workflow.manifest.json`, `.agents/`, `.agent/skills/` | **Keep as-is** | The workflow engine (6 agents, 5 rules, 13 skills loaded on demand) |
 | `scripts/check-boundaries.mjs` & `.github/workflows/workflow-integrity.yml` | **Keep as-is** | Automated Hexagonal boundary check, frontmatter validation & secret scan |
 | `src/modules/_template/` | **Copy per domain** | Duplicate once per business domain (e.g., `src/modules/orders/`, `src/modules/billing/`) |
 | `src/shared/` & `src/main.ts` | **Build your app here** | Cross-cutting primitives (`Logger`, `EventBus`, `IdempotencyStore`) and app entrypoint |
@@ -131,13 +131,14 @@ ai-engineering-workflow-starter/
 ├── AGENTS.md                               # Single source of truth (<65 lines)
 ├── GEMINI.md | CLAUDE.md | .cursorrules    # Thin cross-tool auto-discovery pointers
 ├── WORKFLOW.md                             # Fast-Track, 6-Phase router, Model-Tier & Cross-Tool maps
-├── workflow.manifest.json                  # Machine-readable registry (6 agents, 5 rules, 11 skills, 3 docs, 4 templates)
+├── workflow.manifest.json                  # Machine-readable registry (6 agents, 5 rules, 13 skills, 3 docs, 4 templates)
 ├── .github/                                # Copilot pointer, PR checklist & workflow-integrity.yml CI
 ├── .agents/
 │   ├── agents/                             # orchestrator-neon, swarm-worker, verifier, browser-subagent, security-auditor, remote-agent
 │   └── rules/                              # hexagonal-boundaries, agy-fast-io, transactional-outbox-idempotency, monorepo-contracts, learned-invariants
 ├── .agent/skills/                          # grill-me, plan-and-contract, swarm-orchestration, learn-and-compound, stack-selector,
-│                                           # frontend-design, ui-polish, vibesec, trail-of-bits-audit, skill-vault-vetting, agy-fast-optimization
+│                                           # frontend-design, ui-polish, vibesec, trail-of-bits-audit, skill-vault-vetting,
+│                                           # agy-fast-optimization, systematic-debugging, testing-and-tdd
 ├── docs/
 │   ├── ARCHITECTURE.md | TECH_STACK_MATRIX.md | AI_ENGINEERING_PLAYBOOK.md
 │   ├── templates/                          # SPEC, IMPLEMENTATION_PLAN, SWARM_BRIEF, POST_BUILD_REVIEW
